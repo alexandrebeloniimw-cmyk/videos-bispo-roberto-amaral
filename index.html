@@ -111,10 +111,19 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 .mastro{max-width:1120px;margin:0 auto clamp(28px,5vh,48px)}
 #apresentacao .mastro h1{margin:0;font:800 clamp(2.4rem,6vw,4.6rem)/1.02 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em}
 .mastro p{margin:10px 0 0;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.45;color:var(--mut)}
+.hero{padding-top:150px}
+#apresentacao,#apresentacao:target{padding-top:56px}
+#apresentacao{scroll-margin-top:100px}
+@media(max-width:860px){.hero{padding-top:170px}}
+@media(max-width:760px){#apresentacao{padding-top:40px;scroll-margin-top:135px}}
 </style>
 </head>
 <body>
 <header class="bar" id="bar"><span class="marca">Púlpito e Pesquisa</span><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"><nav class="menu" aria-label="Menu principal"><a href="#apresentacao">Apresentação</a><a href="#escolha">Vídeos</a><a href="https://alexandrebeloniimw-cmyk.github.io/revistateologicoministerialiwecascadura2026/acervo.html" target="_blank" rel="noopener">Acervo de artigos acadêmicos ↗</a><a href="https://alexandrebeloniimw-cmyk.github.io/laboratorio-projeto-pesquisa/" target="_blank" rel="noopener">Laboratório ↗</a><a href="https://www.metodista.org.br/sermoes-de-john-wesley-disponiveis-para-download/" target="_blank" rel="noopener">Sermões de Wesley ↗</a><a href="https://metodistalivre.org.br/sermoes-de-wesley/" target="_blank" rel="noopener">Sermões de Wesley (Livre) ↗</a></nav></header>
+<div class="hero" id="hero"><img id="hi" alt=""><div>
+<h1 id="ht"></h1><p id="hp"></p>
+<div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
+</div><button class="quadro" id="hq" aria-label="Assistir ao destaque"><img id="hf" alt=""></button></div>
 <section id="apresentacao"><div class="mastro"><h1>Púlpito e Pesquisa</h1><p>Mensagens do Bispo Roberto Amaral como fonte de pesquisa acadêmica</p></div><div class="apres">
 <img src="alexandre-prado.jpg" alt="Foto de Alexandre Prado" width="720" height="749">
 <div><h2>Apresentação</h2>
@@ -124,10 +133,6 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <p>Pesquisar é mais do que assistir. Exige anotar, confrontar o que se ouviu com as Escrituras e com a bibliografia, distinguir opinião de dado e indicar a fonte. Citar não obriga a concordar com tudo, mas obriga a ser fiel ao que foi dito.</p>
 <p>Que este acervo ajude nossos alunos a unir estudo e fé, sala de aula e vida da Igreja. Boa pesquisa!</p>
 <p class="assina">Alexandre Prado</p></div></div></section>
-<div class="hero" id="hero"><img id="hi" alt=""><div>
-<h1 id="ht"></h1><p id="hp"></p>
-<div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
-</div><button class="quadro" id="hq" aria-label="Assistir ao destaque"><img id="hf" alt=""></button></div>
 <main>
 <section id="escolha"><h2>O que você quer ouvir hoje?</h2><p class="sub">Dez temas, 531 mensagens.</p><div id="temas"></div></section>
 <section id="acervo">
