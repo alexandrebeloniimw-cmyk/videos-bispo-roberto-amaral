@@ -2,74 +2,115 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vídeos do Bispo Roberto Amaral por temas</title>
-<meta name="claude:search" content="Acervo dos vídeos do canal do Bispo Roberto Amaral em dez temas, mostrados como lombadas numa estante. Permite escolher o tema, buscar pelo título, ver a série de 37 mensagens em ordem e assistir.">
-<meta name="description" content="Mensagens do Bispo Roberto Amaral organizadas por tema.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mensagens do Bispo Roberto Amaral</title>
+<meta name="description" content="531 mensagens em vídeo do Bispo Roberto Amaral, organizadas em dez temas.">
+<meta name="theme-color" content="#0b0f1e">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f5f6;--ink:#132436;--mut:#556575;--line:#cfd6dc;--wood:#132436;--tema:#8c3b4a}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1b27;--ink:#e9eef2;--mut:#a2b0bd;--line:#2b3c4d;--wood:#607489}}
+:root{--c:#ff5d73;--bg:color-mix(in srgb,var(--c) 11%,#090c18);--ink:#f4f5fb;--mut:#b4b9cd;--gl:rgba(255,255,255,.09);--x:clamp(18px,5vw,72px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif}
-.w{max-width:1120px;margin:0 auto;padding:0 20px}
-a{color:inherit}
-:focus-visible{outline:3px solid #d79a1e;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-h1{font:800 clamp(2.2rem,6vw,4.2rem)/1.02 Alegreya,Georgia,serif;margin:44px 0 10px;letter-spacing:-.01em}
-header p{margin:0;max-width:56ch;color:var(--mut);font-size:1.15rem}
-#estante{display:flex;align-items:flex-end;gap:4px;height:300px;margin-top:28px;border-bottom:10px solid var(--wood)}
-#estante button{flex:var(--n) 1 0;min-width:48px;height:var(--h);border:0;padding:14px 0;cursor:pointer;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;border-radius:3px 3px 0 0;box-shadow:inset 0 22px 0 rgba(255,255,255,.13),inset 0 -26px 0 rgba(0,0,0,.18);transition:transform .2s}
-#estante span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 1.12rem/1.05 Alegreya,serif;margin-top:12px}
-#estante b{font-weight:500;font-size:.95rem}
-#estante button:hover{transform:translateY(-6px)}
-#estante button[aria-pressed=true]{transform:translateY(-22px)}
-@media(max-width:700px){
- #estante{flex-direction:column;align-items:stretch;height:auto;border:0;gap:3px}
- #estante button{flex:none;height:auto;width:calc(52% + var(--n)*.34%);flex-direction:row;padding:9px 14px;border-radius:0 3px 3px 0;box-shadow:inset 14px 0 0 rgba(255,255,255,.13)}
- #estante span{writing-mode:horizontal-tb;transform:none;margin:0 0 0 8px;text-align:left}
- #estante button:hover{transform:none}
- #estante button[aria-pressed=true]{transform:translateX(14px)}
+html{scroll-behavior:smooth;background:#090c18}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;transition:background-color .7s}
+h1,h2,.marca{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px var(--x);transition:background .3s}
+.bar.solida{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px)}
+.marca{font-weight:800;font-size:1.15rem;white-space:nowrap}
+#q{width:min(340px,48vw);background:var(--gl);border:1px solid rgba(255,255,255,.16);border-radius:40px;padding:10px 18px;backdrop-filter:blur(12px)}
+#q::placeholder{color:var(--mut)}
+.hero{position:relative;min-height:min(92svh,820px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,60px);align-items:center;overflow:hidden;padding:110px var(--x) 70px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(48px) saturate(1.7);animation:zoom 22s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 1%,rgba(6,8,18,.35) 55%,rgba(6,8,18,.55))}
+@keyframes zoom{from{transform:scale(1.15)}to{transform:scale(1.35)}}
+.hero .quadro{position:relative;z-index:1;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;box-shadow:0 50px 110px -30px #000,0 0 90px -20px var(--c);transition:transform .35s}
+.quadro img{width:100%;height:100%;object-fit:cover}
+.quadro:hover{transform:scale(1.025)}
+.hero div{position:relative;z-index:1;max-width:760px}
+.hero h1{font-size:clamp(2rem,3.8vw,3.6rem);line-height:1.04;margin:0 0 14px;font-weight:800}
+.hero p{margin:0 0 26px;color:#d9dcea;font-size:1.15rem}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.btn{border-radius:40px;padding:13px 26px;font-weight:700;background:var(--gl);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2)}
+.btn.p{background:#fff;color:#0b0f1e;border-color:#fff}
+.btn:hover{filter:brightness(1.12)}
+section{padding:36px var(--x)}
+h2{font-size:clamp(1.6rem,3vw,2.5rem);margin:0 0 6px;line-height:1.1}
+.sub{color:var(--mut);margin:0 0 22px}
+#temas{display:flex;gap:10px;height:440px}
+#temas button{position:relative;flex:1 1 0;min-width:0;border-radius:22px;overflow:hidden;background:var(--k);text-align:left;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
+#temas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .4s,transform .8s}
+#temas button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--k) 92%,#000) 8%,color-mix(in srgb,var(--k) 25%,transparent) 75%)}
+#temas span{position:absolute;z-index:1;left:50%;bottom:20px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font:600 1.15rem "Bricolage Grotesque",sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#temas small{display:none}
+#temas button[aria-pressed=true]{flex-grow:5}
+#temas button[aria-pressed=true] img{opacity:.95;transform:scale(1.04)}
+#temas button[aria-pressed=true] span{left:24px;right:20px;transform:none;writing-mode:horizontal-tb;white-space:normal;font-size:1.9rem;font-weight:800;line-height:1.1}
+#temas button[aria-pressed=true] small{display:block;font:500 1rem Figtree,sans-serif;margin-top:4px}
+#temas button:hover img{opacity:.95}
+.cab{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:end}
+.cab .btn{margin-bottom:20px;padding:9px 18px;font-weight:500}
+#l{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+#l li:first-child{grid-column:span 2;grid-row:span 2}
+.card{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--k) 55%,#111629);text-align:left;transition:transform .25s,box-shadow .25s}
+li:first-child>.card{height:100%}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px -12px var(--k)}
+.card:hover img{transform:scale(1.06)}
+.card b{position:absolute;inset:auto 0 0;padding:44px 16px 13px;font-weight:700;font-size:1rem;line-height:1.3;background:linear-gradient(transparent,rgba(5,7,16,.94));overflow-wrap:anywhere}
+li:first-child>.card b{font:800 clamp(1.2rem,2.4vw,2rem)/1.15 "Bricolage Grotesque",sans-serif;padding:80px 24px 22px}
+#mais{display:block;margin:28px auto 0}
+#vazio{color:var(--mut)}
+#serie{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 18px;list-style:none;margin:0}
+#serie li{flex:0 0 min(330px,78vw);scroll-snap-align:start;min-width:0}
+#serie strong{display:block;font:800 4rem/1 "Bricolage Grotesque",sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.65);margin-bottom:8px}
+#serie .card{--k:#3a4a7a}
+footer{padding:40px var(--x) 60px;color:var(--mut)}
+footer a{color:var(--ink)}
+dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#05070f;color:var(--ink);overflow:auto}
+#luz{position:fixed;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(70px) saturate(1.6);opacity:.42}
+.palco{position:relative;max-width:min(1200px,100%,calc((100svh - 230px)*16/9 + 40px));min-width:min(100%,360px);margin:0 auto;padding:18px 20px 30px;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.tela{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -30px #000}
+.tela iframe{width:100%;height:100%;border:0}
+.palco h2{font-size:clamp(1.2rem,2.6vw,2rem)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;align-content:center;min-height:0;padding-top:90px;padding-bottom:30px}.hero .quadro{order:-1}}
+@media(max-width:1000px){#l{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ #temas{height:300px;overflow-x:auto;scroll-snap-type:x mandatory}
+ #temas button{flex:0 0 76px;scroll-snap-align:start}
+ #temas button[aria-pressed=true]{flex-basis:76vw}
+ .marca{font-size:.95rem;white-space:normal;line-height:1.15}
 }
-.topo{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin:40px 0 22px;border-bottom:3px solid var(--tema);padding-bottom:14px}
-h2{font:800 2rem/1.1 Alegreya,serif;margin:0}
-#n{color:var(--mut)}
-.f{display:flex;flex-wrap:wrap;gap:10px}
-input,.f button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:9px 13px}
-input{width:min(320px,80vw)}
-.f button{cursor:pointer}
-.f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 22px}
-.cap{display:block;position:relative;aspect-ratio:16/9;background:var(--c);border-radius:4px;overflow:hidden}
-.cap img,.cap iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.cap i{position:absolute;left:50%;top:50%;margin:-13px 0 0 -8px;border:13px solid transparent;border-left:21px solid rgba(255,255,255,.9);border-right:0}
-.cap img+i{filter:drop-shadow(0 1px 4px #000)}
-#l h3{font:500 1.06rem/1.3 "Alegreya Sans",sans-serif;margin:9px 0 0;overflow-wrap:anywhere}
-#l h3 a{text-decoration:none}
-#l h3 a:hover{text-decoration:underline}
-#l small{color:var(--mut);font-size:.93rem}
-#vazio{font-size:1.15rem;color:var(--mut)}
-footer{margin:70px auto 40px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:560px){#l{grid-template-columns:1fr}#l li:first-child{grid-column:auto;grid-row:auto}li:first-child>.card{height:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="w">
-<header>
-<h1>Mensagens do Bispo Roberto Amaral</h1>
-<p>Escolha um livro na estante. Quanto mais larga a lombada, mais vídeos há sobre o tema.</p>
-</header>
-<nav id="estante" aria-label="Temas"></nav>
+<header class="bar" id="bar"><span class="marca">Bispo Roberto Amaral</span><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"></header>
+<div class="hero" id="hero"><img id="hi" alt=""><div>
+<h1 id="ht"></h1><p id="hp"></p>
+<div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
+</div><button class="quadro" id="hq" aria-label="Assistir ao destaque"><img id="hf" alt=""></button></div>
 <main>
-<div class="topo">
-<div><h2 id="titulo"></h2><div id="n" aria-live="polite"></div></div>
-<div class="f"><input id="q" type="search" placeholder="Procurar em todos os vídeos" aria-label="Procurar pelo título"><button id="serie" aria-pressed="false">Série em 37 mensagens</button><button id="ord">Ver os mais antigos</button></div>
-</div>
+<section id="escolha"><h2>O que você quer ouvir hoje?</h2><p class="sub">Dez temas, 531 mensagens.</p><div id="temas"></div></section>
+<section id="acervo">
+<div class="cab"><div><h2 id="titulo"></h2><p class="sub" id="n" aria-live="polite"></p></div><button class="btn" id="ord">Ver as mais antigas</button></div>
 <ul id="l"></ul>
 <p id="vazio" hidden>Nenhum título com essas palavras. Tente uma palavra só, como "fé" ou "família".</p>
+<button class="btn" id="mais">Mostrar mais</button>
+</section>
+<section id="sec-serie"><h2>Uma caminhada em 37 mensagens</h2><p class="sub">Da existência de Deus ao casamento, na ordem da série.</p><ol id="serie"></ol></section>
 </main>
 <footer>Todos os vídeos são do <a href="https://www.youtube.com/@RobertoAmaralImw/videos">canal do Bispo Roberto Amaral no YouTube</a>.</footer>
-</div>
+<dialog id="dlg" aria-labelledby="pt"><img id="luz" alt=""><div class="palco">
+<div class="acoes" style="justify-content:flex-end"><button class="btn" id="fechar">Fechar</button></div>
+<div class="tela" id="tela"></div>
+<h2 id="pt"></h2>
+<div class="acoes"><button class="btn" id="ant">Anterior</button><button class="btn p" id="prox">Próxima mensagem</button><a id="yt" class="btn" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Abrir no YouTube</a></div>
+</div></dialog>
 <script type="text/plain" id="d">
 wpnkGDGZd5o|11 de dezembro de 2026
 Ywum_ZTKL5k|A FORCA DO CARRASCO
@@ -606,52 +647,74 @@ HuZnefKsNH8|01 DEUS EXISTE BQ
 </script>
 <script>
 const T='CPTCTCVVPVCCCPCLLLLLLLDVDVVCCVCGFGVLPFDGGCDCGCVCLVDTSVTCTCTTVCCCVCGPVCSSSSSSGVVVFCGTTTDSVTVCTVVVVVPVLDDVVFVSVVVVVVCCCCCCCCCFBFFCCCCCCCCBCCCCCCCCCVVVVVVDVLVVVVVLCLLLPPPPPPPPPPPPPPVCCCCPFGCFTGPGVCFLGPFVTVVVVVVVVCCCCCCCCSSSSSSSSSSSSSSSSSSSSSFSSTFSVSLSGSGSBGSSSSSTVGPDDTVVVLVTVTVGLPVTLVPCTVCVPGFGCVBVGVFVTLDTVVVVVFCSSTLVDTSSVCCCVTVSTTVVVTTTBTFVFLGLVVVVVVVFLLLVVVLGLLVTFLLLVGVVBVLLTLVTLLLFVLBLLLVFVLLLCVLVVPFLFVBVVDLVVBVLLDTTLGVVVVDDDTBTTBTTLVCTLCTCVLVLCLVVBBVVVVLCVVLCPPVVVVCCBBDFCVFVVTTVV-TBTTTTTFTTTTCTTTFTCTTTTTTTTTTTTTTTTTTTTTTTTTTT';
-const TEMAS={F:['familia','Família','#8c3b4a',262],T:['teologia','Teologia','#1f3a5f',288],V:['vida-crista','Vida Cristã','#2f5d50',270],D:['datas','Datas Comemorativas','#8a5c0c',246],L:['lideranca','Liderança','#56467a',278],C:['politica','Política e Cidadania','#1d5c69',292],G:['geopolitica','Geopolítica e Israel','#7a4527',256],P:['batalha-espiritual','Pecados e Batalha Espiritual','#4a2430',300],S:['discipulado','Discipulado','#46622a',266],B:['boletins','Boletins e Lives','#4f5a66',236]};
+const TEMAS={F:['familia','Família','#c2334d'],T:['teologia','Teologia','#2f56c4'],V:['vida-crista','Vida Cristã','#0f8a66'],D:['datas','Datas Comemorativas','#b0700a'],L:['lideranca','Liderança','#6d43c9'],C:['politica','Política e Cidadania','#0c7f9b'],G:['geopolitica','Geopolítica e Israel','#bd561a'],P:['batalha-espiritual','Pecados e Batalha Espiritual','#a3246c'],S:['discipulado','Discipulado','#57821c'],B:['boletins','Boletins e Lives','#53637d']};
 const EXTRA={'LaWM8R3tv7Y':'Influência nos relacionamentos','SSnm5jJtLyY':'Copa do Mundo, corrupção e urnas','hAzGGOl_dsc':'A videira e o discipulado','Ybzapf1-mq0':'Viver de modo digno da vocação (Efésios 4)'};
 const V=document.getElementById('d').textContent.trim().split('\n').map((s,i)=>{const [id,t]=s.split('|');return{id,t,k:T[i]}}).filter(v=>v.k!=='-');
 const num=v=>{const m=v.t.match(/^(\d\d) (?!de )/);return m&&+m[1]<=36?+m[1]:v.id==='JMmJPm9xYLU'?37:0};
-const EMBED=!/claude/.test(location.hostname)&&location.protocol.startsWith('http');
+const comData=v=>/^\d{1,2} de /.test(v.t)||/^BOLETIM|^CHAMADA/.test(v.t);
+const EMBED=location.protocol.startsWith('http')&&!/claude/.test(location.hostname);
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const $=x=>document.getElementById(x);
 const el=(t,p={})=>Object.assign(document.createElement(t),p);
-let tema=Object.keys(TEMAS).find(k=>'#'+TEMAS[k][0]===location.hash)||'F',serie=location.hash==='#serie',antigos=false;
-function card(v,q){
- const [,nome,cor]=TEMAS[v.k],url='https://www.youtube.com/watch?v='+v.id;
- const li=el('li'),cap=el('a',{className:'cap',href:url,target:'_blank',rel:'noopener'});
- cap.style.setProperty('--c',cor);cap.setAttribute('aria-label','Assistir: '+v.t);
- const img=el('img',{loading:'lazy',alt:'',src:'https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg'});img.onerror=()=>img.remove();
- cap.append(img,el('i'));
- const h=el('h3'),a=el('a',{href:url,target:'_blank',rel:'noopener',textContent:v.t});h.append(a);
- if(EMBED)cap.onclick=a.onclick=e=>{e.preventDefault();document.querySelector('.cap iframe')?.remove();
-  const f=el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1',allow:'autoplay; fullscreen; encrypted-media; picture-in-picture',allowFullscreen:true,title:v.t});cap.append(f)};
- li.append(cap,h);
- const sub=[EXTRA[v.id],q?nome:''].filter(Boolean).join(', ');if(sub)li.append(el('small',{textContent:sub}));
- return li;
+const thumb=(id,q)=>'https://i.ytimg.com/vi/'+id+'/'+q+'.jpg';
+function grande(img,id){img.onload=()=>{if(img.naturalWidth<=120)img.src=thumb(id,'hqdefault')};img.onerror=()=>{img.onerror=null;img.src=thumb(id,'hqdefault')};img.src=thumb(id,'maxresdefault')}
+let tema=Object.keys(TEMAS).find(k=>'#'+TEMAS[k][0]===location.hash)||'F',antigas=false,limite=21,destaque,fila=[],pos=0;
+function tocar(v){
+ $('tela').replaceChildren();$('pt').textContent=v.t;$('yt').href='https://www.youtube.com/watch?v='+v.id;$('luz').src=thumb(v.id,'hqdefault');
+ $('tela').append(el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0',allow:'autoplay; fullscreen; encrypted-media; picture-in-picture',allowFullscreen:true,title:v.t}));
+ $('ant').disabled=pos<=0;$('prox').disabled=pos>=fila.length-1;
+}
+function abrir(v,l){
+ if(!EMBED){window.open('https://www.youtube.com/watch?v='+v.id,'_blank','noopener');return}
+ fila=l;pos=l.indexOf(v);$('dlg').showModal();document.body.style.overflow='hidden';tocar(v);
+}
+$('dlg').onclose=()=>{$('tela').replaceChildren();document.body.style.overflow=''};
+$('fechar').onclick=()=>$('dlg').close();
+$('ant').onclick=()=>pos>0&&tocar(fila[--pos]);
+$('prox').onclick=()=>pos<fila.length-1&&tocar(fila[++pos]);
+function card(v,l,big){
+ const b=el('button',{className:'card'});b.style.setProperty('--k',TEMAS[v.k][2]);b.setAttribute('aria-label','Assistir: '+v.t);
+ const img=el('img',{alt:'',loading:'lazy'});
+ if(big)grande(img,v.id);else{img.onerror=()=>img.remove();img.src=thumb(v.id,'mqdefault')}
+ b.append(img,el('b',{textContent:EXTRA[v.id]||v.t}));b.onclick=()=>abrir(v,l);return b;
+}
+function destacar(v){
+ destaque=v;$('hi').src=thumb(v.id,'hqdefault');grande($('hf'),v.id);$('ht').textContent=EXTRA[v.id]||v.t;$('hp').textContent='Do tema '+TEMAS[v.k][1];
 }
 function lista(){
  const q=norm($('q').value.trim());
- let r=V.filter(v=>q?norm(v.t+' '+(EXTRA[v.id]||'')).includes(q):serie?num(v):v.k===tema);
- if(serie&&!q)r.sort((a,b)=>num(a)-num(b));else if(antigos)r.reverse();
- document.body.style.setProperty('--tema',q||serie?'var(--ink)':TEMAS[tema][2]);
- $('titulo').textContent=q?'Resultado da busca':serie?'Série em 37 mensagens':TEMAS[tema][1];
- $('n').textContent=r.length+(r.length===1?' vídeo':' vídeos')+(serie&&!q?', na ordem':'');
- $('l').replaceChildren(...r.map(v=>card(v,q||serie)));
- $('vazio').hidden=!!r.length;
- $('ord').hidden=serie&&!q;
- $('serie').setAttribute('aria-pressed',serie&&!q);
- for(const b of $('estante').children)b.setAttribute('aria-pressed',!q&&!serie&&b.dataset.k===tema);
+ const r=V.filter(v=>q?norm(v.t+' '+(EXTRA[v.id]||'')).includes(q):v.k===tema);
+ if(antigas)r.reverse();
+ document.documentElement.style.setProperty('--c',TEMAS[tema][2]);
+ $('titulo').textContent=q?'Resultado da busca':TEMAS[tema][1];
+ $('n').textContent=r.length+(r.length===1?' mensagem':' mensagens');
+ $('l').replaceChildren(...r.slice(0,limite).map((v,i)=>{const li=el('li');li.append(card(v,r,i===0));return li}));
+ $('vazio').hidden=!!r.length;$('mais').hidden=r.length<=limite;
+ for(const id of ['hero','escolha','sec-serie'])$(id).hidden=!!q;
+ $('acervo').style.paddingTop=q?'90px':'';
+ for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k===tema);
 }
-for(const [k,[slug,nome,cor,alt]] of Object.entries(TEMAS)){
- const n=V.filter(v=>v.k===k).length,b=el('button');b.dataset.k=k;
- b.style.cssText=`--c:${cor};--n:${n};--h:${alt}px`;
- b.setAttribute('aria-label',nome+', '+n+' vídeos');
- b.append(el('span',{textContent:nome}),el('b',{textContent:n}));
- b.onclick=()=>{tema=k;serie=false;$('q').value='';history.replaceState(null,'','#'+slug);lista()};
- $('estante').append(b);
+for(const [k,[slug,nome,cor]] of Object.entries(TEMAS)){
+ const l=V.filter(v=>v.k===k),capa=l.find(v=>!comData(v))||l[0],b=el('button');b.dataset.k=k;b.style.setProperty('--k',cor);b.setAttribute('aria-label',nome+', '+l.length+' mensagens');
+ const img=el('img',{alt:'',loading:'lazy'});img.onerror=()=>img.remove();img.src=thumb(capa.id,'hqdefault');
+ const s=el('span',{textContent:nome});s.append(el('small',{textContent:l.length+' mensagens'}));
+ b.append(img,s);
+ b.onclick=()=>{const mesmo=tema===k;tema=k;limite=21;history.replaceState(null,'','#'+slug);lista();
+  if(mesmo)$('acervo').scrollIntoView();
+  else if(innerWidth<=760)setTimeout(()=>$('temas').scrollTo({left:b.offsetLeft-$('temas').offsetLeft,behavior:'smooth'}),450)};
+ $('temas').append(b);
 }
-$('q').oninput=lista;
-$('serie').onclick=()=>{serie=!serie;$('q').value='';history.replaceState(null,'','#'+(serie?'serie':TEMAS[tema][0]));lista()};
-$('ord').onclick=()=>{antigos=!antigos;$('ord').textContent=antigos?'Ver os mais recentes':'Ver os mais antigos';lista()};
+const serie=V.filter(num).sort((a,b)=>num(a)-num(b));
+for(const v of serie){const li=el('li');li.append(el('strong',{textContent:num(v)}),card(v,serie));$('serie').append(li)}
+const escolhiveis=V.filter(v=>!comData(v)&&!num(v));
+destacar(escolhiveis[0]);
+$('hq').onclick=$('ha').onclick=()=>abrir(destaque,escolhiveis);
+$('hs').onclick=()=>destacar(escolhiveis[Math.floor(Math.random()*escolhiveis.length)]);
+$('q').oninput=()=>{limite=21;lista();scrollTo({top:0,behavior:'instant'})};
+$('mais').onclick=()=>{limite+=24;lista()};
+$('ord').onclick=()=>{antigas=!antigas;limite=21;$('ord').textContent=antigas?'Ver as mais recentes':'Ver as mais antigas';lista()};
+const barra=()=>$('bar').classList.toggle('solida',scrollY>40||!!$('q').value);
+addEventListener('scroll',barra,{passive:true});$('q').addEventListener('input',barra);
 lista();
 </script>
 </body>
