@@ -119,10 +119,19 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 .hero{min-height:0;align-content:start;padding-top:158px;row-gap:clamp(24px,4vh,40px)}
 .hero .mastro{grid-column:1/-1;order:-2;max-width:none;width:100%;margin:0}
 @media(max-width:860px){.hero{padding-top:178px}}
+#guia{max-width:1000px;margin-left:auto;margin-right:auto;scroll-margin-top:135px}
+#guia details{margin:0 0 12px;border-radius:16px;background:var(--gl);border:1px solid rgba(255,255,255,.14)}
+#guia summary{cursor:pointer;padding:18px 22px;font:800 1.2rem "Bricolage Grotesque",system-ui,sans-serif}
+#guia details[open] summary{border-bottom:1px solid rgba(255,255,255,.14)}
+#guia details>div{padding:6px 22px 18px;line-height:1.7}
+#guia h4{margin:18px 0 6px;font-size:1.02rem}
+#guia p,#guia li{text-align:justify;hyphens:auto}
+#guia .modelo{text-align:left;padding:14px 16px;border-radius:12px;border:1px dashed rgba(255,255,255,.3)}
+#guia .nota{color:var(--mut);font-size:.9rem;margin-top:18px}
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><span class="marca">Púlpito e Pesquisa</span><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"><nav class="menu" aria-label="Menu principal"><a href="#apresentacao">Apresentação</a><a href="#escolha">Vídeos</a><a href="https://alexandrebeloniimw-cmyk.github.io/revistateologicoministerialiwecascadura2026/acervo.html" target="_blank" rel="noopener">Acervo de artigos acadêmicos ↗</a><a href="https://alexandrebeloniimw-cmyk.github.io/laboratorio-projeto-pesquisa/" target="_blank" rel="noopener">Laboratório ↗</a><a href="https://www.metodista.org.br/sermoes-de-john-wesley-disponiveis-para-download/" target="_blank" rel="noopener">Sermões de Wesley ↗</a><a href="https://metodistalivre.org.br/sermoes-de-wesley/" target="_blank" rel="noopener">Sermões de Wesley (Livre) ↗</a></nav></header>
+<header class="bar" id="bar"><span class="marca">Púlpito e Pesquisa</span><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"><nav class="menu" aria-label="Menu principal"><a href="#apresentacao">Apresentação</a><a href="#guia">Guia de trabalhos</a><a href="#escolha">Vídeos</a><a href="https://alexandrebeloniimw-cmyk.github.io/revistateologicoministerialiwecascadura2026/acervo.html" target="_blank" rel="noopener">Acervo de artigos acadêmicos ↗</a><a href="https://alexandrebeloniimw-cmyk.github.io/laboratorio-projeto-pesquisa/" target="_blank" rel="noopener">Laboratório ↗</a><a href="https://www.metodista.org.br/sermoes-de-john-wesley-disponiveis-para-download/" target="_blank" rel="noopener">Sermões de Wesley ↗</a><a href="https://metodistalivre.org.br/sermoes-de-wesley/" target="_blank" rel="noopener">Sermões de Wesley (Livre) ↗</a></nav></header>
 <div class="hero" id="hero"><img id="hi" alt=""><div class="mastro"><h1>Púlpito e Pesquisa</h1><p>Mensagens do Bispo Roberto Amaral como fonte de pesquisa acadêmica</p></div><div>
 <h2 id="ht"></h2><p id="hp"></p>
 <div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
@@ -137,6 +146,73 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <p>Que este acervo ajude nossos alunos a unir estudo e fé, sala de aula e vida da Igreja. Boa pesquisa!</p>
 <p class="assina">Alexandre Prado</p></div></div></section>
 <main>
+<section id="guia"><h2>Guia para os trabalhos acadêmicos</h2>
+<p class="sub">Resumo, resenha, fichamento e relatório aplicados às mensagens em vídeo. Toque em um tipo para abrir.</p>
+
+<details><summary>Resumo</summary><div>
+<p><strong>Norma:</strong> ABNT NBR 6028:2021 (Resumo, resenha e recensão). Resumo é a apresentação concisa dos pontos relevantes de um documento.</p>
+<h4>Tipos</h4>
+<ul><li><strong>Indicativo:</strong> aponta os pontos principais, sem detalhar. Em geral, o leitor ainda precisa consultar o original.</li>
+<li><strong>Informativo:</strong> apresenta finalidade, metodologia, resultados e conclusões, e pode dispensar a consulta ao original. É o recomendado para trabalhos técnicos e científicos.</li></ul>
+<h4>Como fazer</h4>
+<ul><li>Um só parágrafo, em frases concisas, sem tópicos.</li>
+<li>De preferência, verbo na terceira pessoa (“o pregador apresenta”, “a mensagem defende”).</li>
+<li>Quando o resumo é de um vídeo, coloque a referência do vídeo antes do texto.</li>
+<li>Palavras-chave logo abaixo, depois de “Palavras-chave:”, separadas por ponto e vírgula e encerradas por ponto.</li></ul>
+<h4>Extensão recomendada</h4>
+<ul><li>Trabalhos acadêmicos e relatórios: 150 a 500 palavras.</li><li>Artigos de periódicos: 100 a 250 palavras.</li><li>Outros documentos: 50 a 100 palavras.</li></ul>
+</div></details>
+
+<details><summary>Resenha</summary><div>
+<p><strong>Norma:</strong> ABNT NBR 6028:2021. Resenha é a análise do conteúdo de um documento, objeto, fato ou evento. A norma define também a <strong>recensão</strong>: análise crítica, descritiva ou comparativa, geralmente feita por especialista.</p>
+<h4>Tipos usados no meio acadêmico (a norma não os separa)</h4>
+<ul><li><strong>Descritiva (ou informativa):</strong> apresenta a mensagem, sua estrutura e seus argumentos, sem julgamento.</li>
+<li><strong>Crítica:</strong> além de apresentar, avalia os argumentos, o uso do texto bíblico e a contribuição da mensagem, sempre com justificativa.</li>
+<li><strong>Temática:</strong> reúne duas ou mais mensagens sobre o mesmo assunto e as compara.</li></ul>
+<h4>Como fazer</h4>
+<ul><li>Comece pela referência quando a resenha for apresentada separada do vídeo.</li>
+<li>Identifique o pregador, o texto bíblico, o tema e o contexto.</li>
+<li>Descreva os pontos relevantes e, na resenha crítica, analise-os.</li>
+<li>Escreva em parágrafos, sem tópicos. A norma não limita o número de palavras.</li>
+<li>Quem resenha não pode ser o autor da obra resenhada.</li></ul>
+</div></details>
+
+<details><summary>Fichamento</summary><div>
+<p><strong>Norma:</strong> não há norma da ABNT específica para fichamento. Para a referência e as citações, use a NBR 6023 e a NBR 10520. Os nomes dos tipos variam de um manual para outro.</p>
+<h4>Tipos mais usados</h4>
+<ul><li><strong>De citação:</strong> transcreve frases importantes, entre aspas e com o minuto do vídeo.</li>
+<li><strong>De resumo (ou de conteúdo):</strong> registra as ideias principais com as suas palavras, na ordem em que aparecem.</li>
+<li><strong>Bibliográfico:</strong> identifica os temas da fonte e indica onde cada um aparece.</li>
+<li><strong>Misto:</strong> combina os anteriores.</li></ul>
+<h4>Modelo de ficha para vídeo</h4>
+<ol><li>Tema da ficha.</li><li>Referência completa do vídeo.</li><li>Texto bíblico da mensagem.</li><li>Anotações, cada uma com o minuto (exemplo: 12 min 30 s).</li><li>Seus comentários, separados do que foi dito pelo pregador.</li></ol>
+</div></details>
+
+<details><summary>Relatório</summary><div>
+<p><strong>Norma:</strong> a referência conhecida para relatório técnico e científico é a ABNT NBR 10719:2015. Há registro, em distribuidor de normas, de cancelamento em dezembro de 2025. Confirme a situação no catálogo da ABNT e siga o modelo do seu curso.</p>
+<h4>Tipos mais usados</h4>
+<ul><li><strong>Técnico ou científico:</strong> descreve o andamento ou o resultado de uma pesquisa.</li>
+<li><strong>Parcial e final:</strong> registram uma etapa ou o trabalho concluído.</li>
+<li><strong>De atividades:</strong> relata o que foi feito em um período.</li>
+<li><strong>De estágio:</strong> relata a prática supervisionada.</li>
+<li><strong>De visita técnica:</strong> relata o que foi observado em uma visita.</li></ul>
+<h4>Estrutura básica</h4>
+<ol><li>Capa (opcional) e folha de rosto.</li><li>Resumo.</li><li>Sumário.</li><li>Introdução: objetivos e motivo do relatório.</li><li>Desenvolvimento: o que foi estudado ou feito e o que se encontrou.</li><li>Considerações finais.</li><li>Referências e, se houver, apêndices e anexos.</li></ol>
+</div></details>
+
+<details><summary>Como referenciar e citar um vídeo</summary><div>
+<p><strong>Normas:</strong> ABNT NBR 6023 (referências) e NBR 10520:2023 (citações).</p>
+<h4>Referência</h4>
+<p class="modelo">PRIMEIRA palavra do título e restante do título. [<i>S. l.</i>: <i>s. n.</i>], ano. 1 vídeo (duração). Publicado pelo canal Nome do canal. Disponível em: endereço do vídeo. Acesso em: dia mês abreviado ano.</p>
+<p>Alguns orientadores pedem a entrada pelo nome do pregador (AMARAL, Roberto.). Combine antes e use o mesmo padrão no trabalho todo.</p>
+<h4>Citação no texto</h4>
+<ul><li>Indireta (com as suas palavras): indique a autoria ou o título e o ano, de acordo com a referência.</li>
+<li>Direta (palavras exatas): acrescente o momento do vídeo, como em (Amaral, 2026, 12 min 30 s), quando a referência começar pelo nome.</li>
+<li>Até três linhas: entre aspas, no próprio parágrafo. Mais de três linhas: parágrafo recuado, em letra menor, sem aspas.</li></ul>
+</div></details>
+
+<p class="nota">Orientação resumida, com redação própria. Não substitui o texto oficial das normas nem as regras da sua instituição, que prevalecem.</p>
+</section>
 <section id="escolha"><h2>O que você quer ouvir hoje?</h2><p class="sub">Dez temas, 531 mensagens.</p><div id="temas"></div></section>
 <section id="acervo">
 <div class="cab"><div><h2 id="titulo"></h2><p class="sub" id="n" aria-live="polite"></p></div><button class="btn" id="ord">Ver as mais antigas</button></div>
@@ -735,7 +811,7 @@ function lista(){
  $('n').textContent=r.length+(r.length===1?' mensagem':' mensagens');
  $('l').replaceChildren(...r.slice(0,limite).map((v,i)=>{const li=el('li');li.append(card(v,r,i===0));return li}));
  $('vazio').hidden=!!r.length;$('mais').hidden=r.length<=limite;
- for(const id of ['apresentacao','hero','escolha','sec-serie'])$(id).hidden=!!q;
+ for(const id of ['apresentacao','hero','guia','escolha','sec-serie'])$(id).hidden=!!q;
  $('acervo').style.paddingTop=q?'170px':'';
  for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k===tema);
 }
