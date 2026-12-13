@@ -120,24 +120,14 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 .hero .mastro{grid-column:1/-1;order:-2;max-width:none;width:100%;margin:0}
 @media(max-width:860px){.hero{padding-top:178px}}
 #guia{max-width:1000px;margin-left:auto;margin-right:auto;scroll-margin-top:135px}
-#guia .aviso,#guia .nota{color:var(--mut);font-size:.92rem;line-height:1.6}
-#guia .carro{margin:38px 0 0;min-width:0}
-#guia .cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#guia h3{margin:0;font:800 1.45rem "Bricolage Grotesque",system-ui,sans-serif}
-#guia .intro{margin:6px 0 14px;color:var(--mut);line-height:1.55}
-#guia .nav{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--mut)}
-#guia .nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--gl);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
-#guia .nav button:disabled{opacity:.3;cursor:default}
-#guia .trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;position:relative}
-#guia .ficha{flex:0 0 min(86%,520px);box-sizing:border-box;scroll-snap-align:start;padding:20px 22px;border-radius:18px;background:var(--gl);border:1px solid rgba(255,255,255,.14);line-height:1.65;overflow-wrap:anywhere}
-#guia .ficha.ex{border-top:4px solid var(--c)}
-#guia .selo{font-size:.8rem;color:var(--mut)}
-#guia h4{margin:2px 0 12px;font-size:1.15rem}
-#guia .ficha p,#guia .ficha li{text-align:left}
-#guia .ficha ul,#guia .ficha ol{padding-left:20px}
-#guia .ref{font-size:.86rem;padding:10px 12px;border-radius:10px;border:1px dashed rgba(255,255,255,.3)}
-#guia blockquote{margin:12px 0 0 clamp(24px,12%,4cm);font-size:.86rem;line-height:1.35;text-align:left}
-#guia .assin{text-align:right;color:var(--mut)}
+#guia details{margin:0 0 12px;border-radius:16px;background:var(--gl);border:1px solid rgba(255,255,255,.14)}
+#guia summary{cursor:pointer;padding:18px 22px;font:800 1.2rem "Bricolage Grotesque",system-ui,sans-serif}
+#guia details[open] summary{border-bottom:1px solid rgba(255,255,255,.14)}
+#guia details>div{padding:6px 22px 18px;line-height:1.7}
+#guia h4{margin:18px 0 6px;font-size:1.02rem}
+#guia p,#guia li{text-align:justify;hyphens:auto}
+#guia .modelo{text-align:left;padding:14px 16px;border-radius:12px;border:1px dashed rgba(255,255,255,.3)}
+#guia .nota{color:var(--mut);font-size:.9rem;margin-top:18px}
 </style>
 </head>
 <body>
@@ -165,7 +155,73 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <button class="btn" id="mais">Mostrar mais</button>
 </section>
 <section id="sec-serie"><h2>Uma caminhada em 37 mensagens</h2><p class="sub">Da existência de Deus ao casamento, na ordem da série.</p><ol id="serie"></ol></section>
-<section id="guia"><h2>Guia para os trabalhos acadêmicos</h2><p class="sub">Como fazer cada trabalho, com exemplos. Deslize os cartões ou use as setas.</p><p class="aviso"><strong>Os exemplos são fictícios.</strong> A mensagem “A ponte que Deus constrói”, o canal e as falas foram criados só para mostrar o formato. Não são do Bispo Roberto Amaral e não podem ser usados como fonte.</p><div class="carro" role="group" aria-roledescription="carrossel" aria-label="Resumo"><div class="cab"><h3>Resumo</h3><div class="nav"><button type="button" data-d="-1" aria-label="Cartão anterior de Resumo">‹</button><span aria-live="polite">1 de 3</span><button type="button" data-d="1" aria-label="Próximo cartão de Resumo">›</button></div></div><p class="intro">ABNT NBR 6028:2021. Apresentação concisa dos pontos relevantes de um documento.</p><div class="trilho" tabindex="0"><article class="ficha"><h4>Como fazer</h4><ul><li>Um só parágrafo, em frases concisas, sem tópicos.</li><li>De preferência, verbo na terceira pessoa.</li><li>Referência antes do texto.</li><li>Palavras-chave abaixo, separadas por ponto e vírgula e encerradas por ponto.</li></ul><p>Extensão recomendada: 150 a 500 palavras (trabalhos acadêmicos e relatórios), 100 a 250 (artigos de periódicos), 50 a 100 (outros documentos).</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Resumo indicativo</h4><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo. Disponível em: https://www.youtube.com/watch?v=exemplo. Acesso em: 13 dez. 2026.</p><p>A mensagem trata da reconciliação a partir de 2 Coríntios 5.18-19. Apresenta a imagem da ponte e aborda o reconhecimento da distância, o primeiro passo e a preservação do vínculo restaurado.</p><p><b>Palavras-chave:</b> reconciliação; perdão; vida cristã.</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Resumo informativo</h4><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo. Disponível em: https://www.youtube.com/watch?v=exemplo. Acesso em: 13 dez. 2026.</p><p>A mensagem busca mostrar que a reconciliação recebida de Deus orienta as relações humanas. Por meio da exposição de 2 Coríntios 5.18-19 e de exemplos do cotidiano, o pregador apresenta três movimentos: reconhecer a distância, dar o primeiro passo e cuidar do vínculo restaurado. Sustenta que a iniciativa não depende de quem errou e que o perdão não elimina a responsabilidade. Conclui com um convite para que cada ouvinte procure uma pessoa de quem se afastou.</p><p><b>Palavras-chave:</b> reconciliação; perdão; vida cristã.</p></article></div></div><div class="carro" role="group" aria-roledescription="carrossel" aria-label="Resenha"><div class="cab"><h3>Resenha</h3><div class="nav"><button type="button" data-d="-1" aria-label="Cartão anterior de Resenha">‹</button><span aria-live="polite">1 de 4</span><button type="button" data-d="1" aria-label="Próximo cartão de Resenha">›</button></div></div><p class="intro">ABNT NBR 6028:2021. Análise do conteúdo de um documento, objeto, fato ou evento. A divisão em três tipos é de uso acadêmico.</p><div class="trilho" tabindex="0"><article class="ficha"><h4>Como fazer</h4><ul><li>Referência, quando a resenha for apresentada separada do vídeo.</li><li>Identificação do pregador, do texto bíblico e do tema.</li><li>Descrição dos pontos relevantes e, na crítica, análise justificada.</li><li>Parágrafos, sem tópicos e sem limite de palavras.</li><li>Quem resenha não pode ser o autor da obra.</li></ul></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Resenha descritiva</h4><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo. Disponível em: https://www.youtube.com/watch?v=exemplo. Acesso em: 13 dez. 2026.</p><p>A mensagem parte de 2 Coríntios 5.18-19 para tratar da reconciliação. Na abertura, o pregador descreve uma família separada por um antigo desentendimento. Em seguida, desenvolve três movimentos: reconhecer a distância, dar o primeiro passo e cuidar do vínculo restaurado. Cada um é acompanhado de um exemplo do cotidiano. O encerramento convida os ouvintes a procurar alguém de quem se afastaram.</p><p class="assin">Nome do estudante</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Resenha crítica</h4><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo. Disponível em: https://www.youtube.com/watch?v=exemplo. Acesso em: 13 dez. 2026.</p><p>A mensagem relaciona a reconciliação com Deus às relações humanas, a partir de 2 Coríntios 5.18-19. Seu ponto forte é a clareza: os três movimentos são fáceis de acompanhar e partem de situações concretas. O argumento ganharia consistência com a análise do contexto da carta, que recebe pouca atenção. Também ficam sem resposta os casos em que a aproximação traz risco a quem foi ferido. Ainda assim, é uma contribuição útil para discutir o perdão na comunidade.</p><p class="assin">Nome do estudante</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Resenha temática</h4><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo.</p><p class="ref">O CAMINHO de volta. [<i>S. l.</i>: <i>s. n.</i>], 2025. 1 vídeo (31 min). Publicado pelo canal Exemplo.</p><p>As duas mensagens tratam da reconciliação por ângulos diferentes. A primeira destaca quem toma a iniciativa; a segunda acompanha quem precisa retornar e admitir o erro. Ambas recorrem a narrativas do cotidiano, mas só a segunda discute o tempo necessário para reconstruir a confiança. Lidas em conjunto, completam-se: uma abre o diálogo e a outra indica como sustentá-lo. No trabalho entregue, inclua o endereço e a data de acesso de cada vídeo.</p></article></div></div><div class="carro" role="group" aria-roledescription="carrossel" aria-label="Fichamento"><div class="cab"><h3>Fichamento</h3><div class="nav"><button type="button" data-d="-1" aria-label="Cartão anterior de Fichamento">‹</button><span aria-live="polite">1 de 5</span><button type="button" data-d="1" aria-label="Próximo cartão de Fichamento">›</button></div></div><p class="intro">Não há norma ABNT própria. Use a NBR 6023 na referência e a NBR 10520 nas citações.</p><div class="trilho" tabindex="0"><article class="ficha"><h4>Como fazer</h4><ol><li>Escreva o tema da ficha.</li><li>Copie a referência completa.</li><li>Anote o texto bíblico.</li><li>Registre cada anotação com o minuto do vídeo.</li><li>Separe seus comentários das falas do pregador.</li></ol></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Ficha de citação</h4><p><b>Tema:</b> reconciliação.</p><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo. Disponível em: https://www.youtube.com/watch?v=exemplo. Acesso em: 13 dez. 2026.</p><p>“Alguém precisa colocar a primeira tábua da ponte” (6 min 10 s).</p><p>“Perdoar não é fingir que nada aconteceu” (17 min 45 s).</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Ficha de resumo</h4><p><b>Tema:</b> reconciliação.</p><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo. Disponível em: https://www.youtube.com/watch?v=exemplo. Acesso em: 13 dez. 2026.</p><p>O pregador começa com a história de uma família afastada. Depois explica que a reconciliação tem origem em Deus e alcança os relacionamentos. Propõe reconhecer a distância, dar o primeiro passo e cuidar do que foi restaurado. Termina com um convite prático.</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Ficha bibliográfica</h4><p><b>Tema:</b> reconciliação.</p><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo. Disponível em: https://www.youtube.com/watch?v=exemplo. Acesso em: 13 dez. 2026.</p><p>Mensagem sobre 2 Coríntios 5.18-19.</p><ul><li>Distância nos relacionamentos (3 min 20 s).</li><li>Iniciativa do perdão (6 min 10 s).</li><li>Responsabilidade e perdão (17 min 45 s).</li><li>Convite final (25 min).</li></ul></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Ficha mista</h4><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo. Disponível em: https://www.youtube.com/watch?v=exemplo. Acesso em: 13 dez. 2026.</p><p><b>Síntese:</b> a reconciliação recebida de Deus pede iniciativa nas relações.</p><p><b>Citação:</b> “Alguém precisa colocar a primeira tábua da ponte” (6 min 10 s).</p><p><b>Meu comentário:</b> a ideia pode ser comparada com Mateus 5.23-24 em um próximo estudo.</p></article></div></div><div class="carro" role="group" aria-roledescription="carrossel" aria-label="Relatório"><div class="cab"><h3>Relatório</h3><div class="nav"><button type="button" data-d="-1" aria-label="Cartão anterior de Relatório">‹</button><span aria-live="polite">1 de 6</span><button type="button" data-d="1" aria-label="Próximo cartão de Relatório">›</button></div></div><p class="intro">ABNT NBR 10719:2015, para relatório técnico e científico. Há registro, em distribuidor de normas, de cancelamento em 12/2025: confirme no catálogo da ABNT e siga o modelo do seu curso.</p><div class="trilho" tabindex="0"><article class="ficha"><h4>Estrutura básica</h4><ol><li>Capa (opcional) e folha de rosto.</li><li>Resumo e sumário.</li><li>Introdução: objetivos e motivo.</li><li>Desenvolvimento: o que foi feito e o que se encontrou.</li><li>Considerações finais.</li><li>Referências e, se houver, apêndices e anexos.</li></ol></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Técnico ou científico</h4><p><b>Título:</b> A reconciliação em mensagens em vídeo.</p><p><b>Introdução:</b> este relatório examina como duas mensagens apresentam a reconciliação.</p><p><b>Desenvolvimento:</b> os vídeos foram assistidos integralmente, com registro dos minutos, textos bíblicos e argumentos. Ambos ligam o perdão a uma atitude prática.</p><p><b>Considerações finais:</b> a amostra é pequena e não permite generalizar.</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Parcial ou final</h4><p><b>Relatório parcial</b></p><p><b>Etapa:</b> seleção e análise das fontes.</p><p><b>Realizado:</b> foram escolhidas seis mensagens e analisadas quatro.</p><p><b>Pendente:</b> analisar duas mensagens e comparar os resultados.</p><p>No relatório final, apresente o estudo completo e as conclusões.</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>De atividades</h4><p><b>Período:</b> 1 a 30 de novembro de 2026.</p><p><b>Atividades:</b> escolha do tema, audição de quatro mensagens, elaboração de quatro fichas e leitura do texto bíblico.</p><p><b>Dificuldade:</b> localizar os trechos sem anotar o minuto.</p><p><b>Próximo passo:</b> redigir a resenha temática.</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>De estágio</h4><p><b>Local e período:</b> igreja de exemplo, agosto a outubro de 2026.</p><p><b>Atividades:</b> observação de estudos bíblicos e apoio ao preparo de dois encontros sobre reconciliação.</p><p><b>Análise:</b> perguntas abertas ampliaram a participação do grupo.</p><p><b>Considerações:</b> a experiência mostrou a importância de planejar o tempo.</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>De visita técnica</h4><p><b>Local e data:</b> biblioteca de exemplo, 14 de outubro de 2026.</p><p><b>Objetivo:</b> conhecer o acervo para a pesquisa.</p><p><b>Observado:</b> organização por assunto, consulta ao catálogo e regras de empréstimo.</p><p><b>Contribuição:</b> foram localizadas três obras sobre o tema.</p></article></div></div><div class="carro" role="group" aria-roledescription="carrossel" aria-label="Como referenciar e citar um vídeo"><div class="cab"><h3>Como referenciar e citar um vídeo</h3><div class="nav"><button type="button" data-d="-1" aria-label="Cartão anterior de Como referenciar e citar um vídeo">‹</button><span aria-live="polite">1 de 4</span><button type="button" data-d="1" aria-label="Próximo cartão de Como referenciar e citar um vídeo">›</button></div></div><p class="intro">ABNT NBR 6023 (referências) e NBR 10520:2023 (citações). Os exemplos usam a entrada pelo título.</p><div class="trilho" tabindex="0"><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Referência na lista</h4><p class="ref">A PONTE que Deus constrói. [<i>S. l.</i>: <i>s. n.</i>], 2026. 1 vídeo (28 min). Publicado pelo canal Exemplo. Disponível em: https://www.youtube.com/watch?v=exemplo. Acesso em: 13 dez. 2026.</p><p>Sem autoria indicada, a entrada começa pelo título, com a primeira palavra em maiúsculas (o artigo inicial acompanha a palavra seguinte). Alguns orientadores pedem o nome do pregador (AMARAL, Roberto.): combine antes e use um só padrão.</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Citação indireta</h4><p>A reconciliação recebida de Deus pede iniciativa nos relacionamentos (A ponte [...], 2026).</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Citação direta curta</h4><p>Até três linhas: no próprio parágrafo, entre aspas, com o momento do vídeo.</p><p>Para o pregador, “alguém precisa colocar a primeira tábua da ponte” (A ponte [...], 2026, 6 min 10 s).</p></article><article class="ficha ex"><span class="selo">Exemplo fictício</span><h4>Citação direta longa</h4><p>Mais de três linhas: recuo (recomendam-se 4 cm), letra menor, espaço simples e sem aspas.</p><blockquote>Perdoar não é fingir que nada aconteceu. É dizer a verdade sobre a ferida e, mesmo assim, não permitir que ela tenha a última palavra. A confiança pode levar tempo, mas a disposição de recomeçar já é um passo (A ponte [...], 2026, 17 min 45 s).</blockquote></article></div></div><p class="nota">Orientação resumida, com redação própria. Não substitui o texto oficial das normas nem as regras da sua instituição, que prevalecem.</p></section>
+<section id="guia"><h2>Guia para os trabalhos acadêmicos</h2>
+<p class="sub">Resumo, resenha, fichamento e relatório aplicados às mensagens em vídeo. Toque em um tipo para abrir.</p>
+
+<details><summary>Resumo</summary><div>
+<p><strong>Norma:</strong> ABNT NBR 6028:2021 (Resumo, resenha e recensão). Resumo é a apresentação concisa dos pontos relevantes de um documento.</p>
+<h4>Tipos</h4>
+<ul><li><strong>Indicativo:</strong> aponta os pontos principais, sem detalhar. Em geral, o leitor ainda precisa consultar o original.</li>
+<li><strong>Informativo:</strong> apresenta finalidade, metodologia, resultados e conclusões, e pode dispensar a consulta ao original. É o recomendado para trabalhos técnicos e científicos.</li></ul>
+<h4>Como fazer</h4>
+<ul><li>Um só parágrafo, em frases concisas, sem tópicos.</li>
+<li>De preferência, verbo na terceira pessoa.</li>
+<li>Quando o resumo é de um vídeo, coloque a referência do vídeo antes do texto.</li>
+<li>Palavras-chave logo abaixo, depois de “Palavras-chave:”, separadas por ponto e vírgula e encerradas por ponto.</li></ul>
+<h4>Extensão recomendada</h4>
+<ul><li>Trabalhos acadêmicos e relatórios: 150 a 500 palavras.</li><li>Artigos de periódicos: 100 a 250 palavras.</li><li>Outros documentos: 50 a 100 palavras.</li></ul>
+</div></details>
+
+<details><summary>Resenha</summary><div>
+<p><strong>Norma:</strong> ABNT NBR 6028:2021. Resenha é a análise do conteúdo de um documento, objeto, fato ou evento. A norma define também a <strong>recensão</strong>: análise crítica, descritiva ou comparativa, geralmente feita por especialista.</p>
+<h4>Tipos usados no meio acadêmico (a norma não os separa)</h4>
+<ul><li><strong>Descritiva (ou informativa):</strong> apresenta a mensagem, sua estrutura e seus argumentos, sem julgamento.</li>
+<li><strong>Crítica:</strong> além de apresentar, avalia os argumentos, o uso do texto bíblico e a contribuição da mensagem, sempre com justificativa.</li>
+<li><strong>Temática:</strong> reúne duas ou mais mensagens sobre o mesmo assunto e as compara.</li></ul>
+<h4>Como fazer</h4>
+<ul><li>Comece pela referência quando a resenha for apresentada separada do vídeo.</li>
+<li>Identifique o pregador, o texto bíblico, o tema e o contexto.</li>
+<li>Descreva os pontos relevantes e, na resenha crítica, analise-os.</li>
+<li>Escreva em parágrafos, sem tópicos. A norma não limita o número de palavras.</li>
+<li>Quem resenha não pode ser o autor da obra resenhada.</li></ul>
+</div></details>
+
+<details><summary>Fichamento</summary><div>
+<p><strong>Norma:</strong> não há norma da ABNT específica para fichamento. Para a referência e as citações, use a NBR 6023 e a NBR 10520. Os nomes dos tipos variam de um manual para outro.</p>
+<h4>Tipos mais usados</h4>
+<ul><li><strong>De citação:</strong> transcreve frases importantes, entre aspas e com o momento do vídeo.</li>
+<li><strong>De resumo (ou de conteúdo):</strong> registra as ideias principais com as suas palavras, na ordem em que aparecem.</li>
+<li><strong>Bibliográfico:</strong> identifica os temas da fonte e indica onde cada um aparece.</li>
+<li><strong>Misto:</strong> combina os anteriores.</li></ul>
+<h4>Como fazer com um vídeo</h4>
+<ol><li>Tema da ficha.</li><li>Referência completa do vídeo.</li><li>Texto bíblico da mensagem.</li><li>Anotações, cada uma com o momento do vídeo.</li><li>Seus comentários, separados do que foi dito pelo pregador.</li></ol>
+</div></details>
+
+<details><summary>Relatório</summary><div>
+<p><strong>Norma:</strong> a referência conhecida para relatório técnico e científico é a ABNT NBR 10719:2015. Há registro, em distribuidor de normas, de cancelamento em dezembro de 2025. Confirme a situação no catálogo da ABNT e siga o modelo do seu curso.</p>
+<h4>Tipos mais usados</h4>
+<ul><li><strong>Técnico ou científico:</strong> descreve o andamento ou o resultado de uma pesquisa.</li>
+<li><strong>Parcial e final:</strong> registram uma etapa ou o trabalho concluído.</li>
+<li><strong>De atividades:</strong> relata o que foi feito em um período.</li>
+<li><strong>De estágio:</strong> relata a prática supervisionada.</li>
+<li><strong>De visita técnica:</strong> relata o que foi observado em uma visita.</li></ul>
+<h4>Estrutura básica</h4>
+<ol><li>Capa (opcional) e folha de rosto.</li><li>Resumo.</li><li>Sumário.</li><li>Introdução: objetivos e motivo do relatório.</li><li>Desenvolvimento: o que foi estudado ou feito e o que se encontrou.</li><li>Considerações finais.</li><li>Referências e, se houver, apêndices e anexos.</li></ol>
+</div></details>
+
+<details><summary>Como referenciar e citar um vídeo</summary><div>
+<p><strong>Normas:</strong> ABNT NBR 6023 (referências) e NBR 10520:2023 (citações).</p>
+<h4>Referência</h4>
+<p class="modelo">PRIMEIRA palavra do título e restante do título. [<i>S. l.</i>: <i>s. n.</i>], ano. 1 vídeo (duração). Publicado pelo canal Nome do canal. Disponível em: endereço do vídeo. Acesso em: dia mês abreviado ano.</p>
+<p>Alguns orientadores pedem a entrada pelo nome do pregador (AMARAL, Roberto.). Combine antes e use o mesmo padrão no trabalho todo.</p>
+<h4>Citação no texto</h4>
+<ul><li>Indireta (com as suas palavras): indique a autoria ou o título e o ano, de acordo com a referência.</li>
+<li>Direta (palavras exatas): acrescente o momento do vídeo, em minutos e segundos, depois do ano.</li>
+<li>Até três linhas: entre aspas, no próprio parágrafo. Mais de três linhas: parágrafo com recuo (recomendam-se 4 cm), letra menor, espaço simples e sem aspas.</li></ul>
+</div></details>
+
+<p class="nota">Orientação resumida, com redação própria. Não substitui o texto oficial das normas nem as regras da sua instituição, que prevalecem.</p>
+</section>
 </main>
 <footer>Todos os vídeos são do <a href="https://www.youtube.com/@RobertoAmaralImw/videos">canal do Bispo Roberto Amaral no YouTube</a>.</footer>
 <dialog id="dlg" aria-labelledby="pt"><img id="luz" alt=""><div class="palco">
@@ -781,20 +837,6 @@ $('ord').onclick=()=>{antigas=!antigas;limite=21;$('ord').textContent=antigas?'V
 const barra=()=>$('bar').classList.toggle('solida',scrollY>40||!!$('q').value);
 addEventListener('scroll',barra,{passive:true});$('q').addEventListener('input',barra);
 lista();
-</script>
-<script>
-for(const c of document.querySelectorAll('#guia .carro')){
- const t=c.querySelector('.trilho'),k=[...t.children],[a,p]=c.querySelectorAll('.nav button'),n=c.querySelector('.nav span');
- let i=0;
- const ver=()=>{n.textContent=(i+1)+' de '+k.length;a.disabled=i===0;p.disabled=i===k.length-1};
- const ir=j=>{i=Math.max(0,Math.min(k.length-1,j));t.scrollTo({left:k[i].offsetLeft-k[0].offsetLeft,behavior:'smooth'});ver()};
- a.onclick=()=>ir(i-1);p.onclick=()=>ir(i+1);
- let h;t.addEventListener('scroll',()=>{clearTimeout(h);h=setTimeout(()=>{
-  const fim=t.scrollLeft>=t.scrollWidth-t.clientWidth-2;
-  const d=k.map(x=>Math.abs(x.offsetLeft-k[0].offsetLeft-t.scrollLeft));
-  i=fim?k.length-1:d.indexOf(Math.min(...d));ver()},120)},{passive:true});
- ver();
-}
 </script>
 </body>
 </html>
