@@ -166,13 +166,30 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 #alunos p{line-height:1.7;margin:0 0 14px}
 #alunos ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 #alunos li{flex:1 1 240px;padding:14px 18px;border-radius:14px;background:var(--gl);border-left:4px solid var(--c);font-weight:700;line-height:1.4}
+#orientador{max-width:1000px;margin-inline:auto;scroll-margin-top:140px}
+#orf{display:flex;flex-wrap:wrap;gap:10px}
+#ori{flex:1 1 260px;min-width:0;background:var(--gl);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:13px 16px;color:var(--ink)}
+#ori::placeholder{color:var(--mut)}
+#oraviso{color:var(--mut);line-height:1.6}
+#orc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.caminho{padding:16px;border-radius:16px;background:var(--gl);border-top:4px solid var(--c)}
+.caminho h3{margin:0 0 10px;font-size:1.1rem}
+.caminho p{margin:10px 0 0;line-height:1.55;font-size:.95rem}
+#orx .acoes{margin-top:18px}
+#orx ol{line-height:1.8;padding-left:1.2em}
+#orx a{color:var(--ink)}
+#orx .nota{color:var(--mut);font-size:.9rem;line-height:1.5}
+@media(max-width:760px){#orc{grid-template-columns:1fr}
+ .caminho .card{display:grid;grid-template-columns:42% 1fr;gap:10px;align-items:center}
+ .caminho .card b{padding:0;font-size:.9rem}}
+@media(min-width:761px){.menu{gap:6px}.menu a{padding:6px 10px;font-size:.82rem}}
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><span class="marca">Púlpito e Pesquisa</span><button type="button" id="bm" aria-expanded="false" aria-controls="menu">☰ Menu</button><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"><nav class="menu" id="menu" aria-label="Menu principal"><a href="#apresentacao">Apresentação</a><a href="#escolha">Vídeos</a><a href="#guia">Guia de trabalhos</a><a href="https://alexandrebeloniimw-cmyk.github.io/revistateologicoministerialiwecascadura2026/acervo.html" target="_blank" rel="noopener">Acervo de artigos acadêmicos ↗</a><a href="https://alexandrebeloniimw-cmyk.github.io/laboratorio-projeto-pesquisa/" target="_blank" rel="noopener">Laboratório ↗</a><a href="https://www.metodista.org.br/sermoes-de-john-wesley-disponiveis-para-download/" target="_blank" rel="noopener">Sermões de Wesley ↗</a><a href="https://metodistalivre.org.br/sermoes-de-wesley/" target="_blank" rel="noopener">Sermões de Wesley (Livre) ↗</a></nav></header>
+<header class="bar" id="bar"><span class="marca">Púlpito e Pesquisa</span><button type="button" id="bm" aria-expanded="false" aria-controls="menu">☰ Menu</button><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"><nav class="menu" id="menu" aria-label="Menu principal"><a href="#apresentacao">Apresentação</a><a href="#escolha">Vídeos</a><a href="#orientador">Por onde começar</a><a href="#guia">Guia de trabalhos</a><a href="https://alexandrebeloniimw-cmyk.github.io/revistateologicoministerialiwecascadura2026/acervo.html" target="_blank" rel="noopener">Acervo de artigos acadêmicos ↗</a><a href="https://alexandrebeloniimw-cmyk.github.io/laboratorio-projeto-pesquisa/" target="_blank" rel="noopener">Laboratório ↗</a><a href="https://www.metodista.org.br/sermoes-de-john-wesley-disponiveis-para-download/" target="_blank" rel="noopener">Sermões de Wesley ↗</a><a href="https://metodistalivre.org.br/sermoes-de-wesley/" target="_blank" rel="noopener">Sermões de Wesley (Livre) ↗</a></nav></header>
 <div class="hero" id="hero"><img id="hi" alt=""><div class="mastro"><h1>Púlpito e Pesquisa</h1><p>Mensagens do Bispo Roberto Amaral como fonte de pesquisa acadêmica</p></div><div>
 <h2 id="ht"></h2><p id="hp"></p>
-<div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
+<div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button><a class="btn" href="#orientador">Tenho uma ideia de pesquisa</a></div>
 </div><button class="quadro" id="hq" aria-label="Assistir ao destaque"><img id="hf" alt=""></button></div>
 <section id="apresentacao"><div class="apres">
 <h2>Apresentação</h2>
@@ -196,6 +213,17 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <button class="btn" id="mais">Mostrar mais</button>
 </section>
 <section id="sec-serie"><h2>Uma caminhada em 37 mensagens</h2><p class="sub">Da existência de Deus ao casamento, na ordem da série.</p><ol id="serie"></ol></section>
+<section id="orientador" aria-labelledby="ort"><h2 id="ort">Tenho uma ideia. Por onde começo?</h2>
+<p class="sub">Escreva o assunto com as suas palavras. Você recebe três caminhos, cada um com um vídeo para começar.</p>
+<form id="orf"><input id="ori" type="text" maxlength="90" placeholder="Ex.: plantação de igreja com GCEU" aria-label="Sua ideia de pesquisa"><button class="btn p" type="submit">Mostrar caminhos</button></form>
+<p id="oraviso" role="status"></p>
+<div id="orc"></div>
+<div id="orx" hidden>
+<div class="acoes"><button type="button" class="btn" id="orm">Ver outros vídeos</button><button type="button" class="btn p" id="orcp">Copiar meu roteiro</button></div>
+<p id="ormsg" role="status"></p>
+<h3>Depois de escolher um caminho</h3>
+<ol><li><strong>Assista</strong> ao vídeo e anote as ideias principais.</li><li><strong>Faça o fichamento</strong> (veja o <a href="#guia">guia</a>). A referência pronta aparece na tela do vídeo.</li><li><strong>Delimite</strong> o tema: onde, com quem e em que período.</li><li><strong>Formule</strong> o problema e o objetivo.</li><li><strong>Aprofunde</strong> na Bíblia e em livros.</li><li><strong>Monte o projeto</strong> no <a href="https://alexandrebeloniimw-cmyk.github.io/laboratorio-projeto-pesquisa/" target="_blank" rel="noopener">Laboratório de Projeto de Pesquisa ↗</a>.</li></ol>
+<p class="nota">As sugestões são feitas pelas palavras dos títulos dos vídeos e as perguntas são modelos para você ajustar. Confirme o caminho com o seu professor orientador.</p></div></section>
 <section id="guia"><h2>Guia para os trabalhos acadêmicos</h2>
 <p class="sub">Resumo, resenha, fichamento e relatório aplicados às mensagens em vídeo. Toque em um tipo para abrir.</p>
 
@@ -890,7 +918,7 @@ function lista(){
  $('n').textContent=r.length+(r.length===1?' mensagem':' mensagens');
  $('l').replaceChildren(...r.slice(0,limite).map((v,i)=>{const li=el('li');li.append(card(v,r,i===0));return li}));
  $('vazio').hidden=!!r.length;$('mais').hidden=r.length<=limite;
- for(const id of ['apresentacao','hero','guia','escolha','sec-serie'])$(id).hidden=!!q;
+ for(const id of ['apresentacao','hero','guia','escolha','sec-serie','orientador'])$(id).hidden=!!q;
  $('acervo').style.paddingTop=q?'170px':'';
  for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k===tema);
 }
@@ -927,6 +955,87 @@ document.addEventListener('click',e=>{if(!bar.contains(e.target))abrirMenu(false
 </script>
 <script>
 document.querySelector('.atalhos').addEventListener('click',e=>{const a=e.target.closest('a[data-g]');if(!a)return;e.preventDefault();const d=document.querySelectorAll('#guia details')[a.dataset.g];d.open=true;d.scrollIntoView()});
+</script>
+<script>
+{
+const PARADA=new Set('a o as os um uma de do da dos das em no na nos nas com sem por para pra e ou que como sobre entre meu minha quero fazer trabalho pesquisa tema ideia igreja-x ao aos mais'.split(' '));
+const SIN=[
+ [/^(gceu|celulas?|grupos?|pequenos?)$/,['pequenos? grupos?','celula','discipul','comunhao']],
+ [/^(planta|implanta|abertura|abrir|fundar|expan|crescimento)/,['planta','missao','missoes','mission','evangeli','crescimento','multiplic']],
+ [/^(discipul|mentor|formacao)/,['discipul','mentoria']],
+ [/^(evangeli|missao|missoes|mission)/,['evangeli','missao','missoes','mission']],
+ [/^(familia|casament|casal|filhos?|pais|divorcio)/,['familia','casamento','conjug','filhos?','pais\\b','lar\\b']],
+ [/^(jove|juventude|adolescen)/,['juventude','jove','adolescen','geracao']],
+ [/^(crianca|infan)/,['crianca','infan','filhos?','bebes']],
+ [/^(lider|pastor|obreiro|ministeri)/,['lider','pastor','ministeri','vocacao']],
+ [/^(ora|intercess|jejum|devocion)/,['oracao','orar','jejum','devocion','intercess']],
+ [/^(politic|voto|eleic|cidadan|governo)/,['politic','voto','eleic','cidada','governo','nacao']],
+ [/^(social|pobre|solidari|caridade)/,['social','solidari','pobre','necessitad']],
+ [/^(adorac|louvor|culto)/,['adorac','louvor','culto','adorar']],
+ [/^(santidade|santific|pecado|tentac)/,['santidade','santific','pecado','tentac']],
+ [/^(espirito|avivamento|dons?)$/,['espirito','avivamento','\\bdom\\b','dons']],
+ [/^(dinheiro|financ|dizimo|oferta|mordomia)/,['dinheiro','financ','dizim','oferta','econom','sustento']],
+ [/^(internet|redes?|tecnologia|digital)/,['internet','redes sociais','tecnolog','digital','virtual']],
+];
+const ANG=[
+ ['Base bíblica',/\b(o que|essencia|proposito|biblic|fundament|palavra|jesus|deus|cristo|marcas|fonte)/,q=>'Que fundamentos bíblicos sustentam a proposta de '+q+'?',q=>'Analisar os fundamentos bíblicos de '+q+'.'],
+ ['Na vida da igreja',/\b(como|pratica|grupo|trabalho|particip|integrad|servico|relaciona|igreja)/,q=>'Como '+q+' pode acontecer na prática da igreja local?',q=>'Descrever práticas relacionadas a '+q+' na igreja local.'],
+ ['Ação e desafios',/\b(estrategia|inicia|desafio|falta|cultura|preco|crise|campo|hoje|combat|perigo|cuidado)/,q=>'Que desafios envolvem '+q+' hoje e como enfrentá-los?',q=>'Propor ações para enfrentar os desafios ligados a '+q+'.']];
+const TIT=V.filter(v=>!comData(v)).map(v=>({v,n:norm(v.t+' '+(EXTRA[v.id]||''))}));
+let ideia='',vistos=new Set(),roteiro=[];
+function pontuar(texto){
+ const palavras=[...new Set(norm(texto).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!PARADA.has(w)))];
+ const pts=new Map(),sem=[];
+ for(const w of palavras){
+  const raiz=w.length>7?w.slice(0,6):w.replace(/s$/,'');
+  const termos=[[raiz,2]];
+  for(const [re,l] of SIN)if(re.test(w))for(const t of l)termos.push([t,t.startsWith('pequeno')?2.2:1.2]);
+  const geral=/^(igreja|crist|vida|deus)/.test(w)?.35:1;
+  const melhor=new Map();let direto=false;
+  for(const [t,peso] of termos){
+   const re=new RegExp('\\b'+t),ach=TIT.filter(x=>re.test(x.n));
+   if(peso===2&&ach.length)direto=true;
+   const p=geral*peso*Math.log(1+TIT.length/(ach.length+1));
+   for(const x of ach)if(p>(melhor.get(x)||0))melhor.set(x,p);
+  }
+  if(!direto)sem.push(ideia.split(/[\s,.;:!?]+/).find(o=>norm(o)===w)||w);
+  for(const [x,p] of melhor)pts.set(x,(pts.get(x)||0)+p);
+ }
+ return{pts,sem};
+}
+function mostrar(){
+ const{pts,sem}=pontuar(ideia);
+ const ord=[...pts].sort((a,b)=>b[1]-a[1]);
+ $('orc').replaceChildren();roteiro=[];
+ if(!ord.length){$('oraviso').textContent='Não encontrei títulos ligados a essas palavras. Tente outras mais simples, como “família”, “oração” ou “discipulado”.';$('orx').hidden=true;return}
+ const corte=ord[0][1]*.35,q='“'+ideia+'”';
+ let livres=ord.filter(([x,p])=>p>=corte&&!vistos.has(x.v.id));
+ if(livres.length<3){vistos=new Set();livres=ord.filter(([,p])=>p>=corte);if(livres.length<3)livres=ord.slice(0,12)}
+ const usados=new Set(),titulos=new Set();
+ ANG.forEach(([nome,re,pergunta,obj])=>{
+  let best,bp=-1;
+  for(const [x,p] of livres){if(usados.has(x)||titulos.has(x.n))continue;const s=p*(re.test(x.n)?1.35:1);if(s>bp){bp=s;best=x}}
+  if(!best)return;
+  usados.add(best);titulos.add(best.n);vistos.add(best.v.id);roteiro.push({nome,v:best.v,perg:pergunta(q),obj:obj(q)});
+ });
+ const lista=roteiro.map(r=>r.v);
+ for(const [i,r] of roteiro.entries()){
+  const d=el('article',{className:'caminho'}),a=el('p'),o=el('p');
+  a.append(el('strong',{textContent:'Pergunta: '}),r.perg);o.append(el('strong',{textContent:'Objetivo: '}),r.obj);
+  d.append(el('h3',{textContent:'Caminho '+(i+1)+': '+r.nome}),card(r.v,lista),a,o);$('orc').append(d);
+ }
+ $('oraviso').textContent=[sem.length?'Nenhum título traz exatamente: '+sem.join(', ')+'. Mostrando assuntos parecidos.':'',roteiro.length<3?'Encontrei menos de três vídeos ligados a essa ideia. Experimente acrescentar outras palavras.':''].join(' ').trim();
+ $('orx').hidden=false;$('ormsg').textContent='';
+}
+function ref(v){const antes=atual;atual=v;referencia();const t=$('rref').textContent;atual=antes;referencia();return t}
+$('orf').onsubmit=e=>{e.preventDefault();const t=$('ori').value.trim().replace(/[.?!]+$/,'');if(!t){$('ori').focus();return}ideia=t;vistos=new Set();mostrar()};
+$('orm').onclick=mostrar;
+$('orcp').onclick=async()=>{
+ const txt='Minha ideia de pesquisa: '+ideia+'\n\n'+roteiro.map((r,i)=>'Caminho '+(i+1)+' – '+r.nome+'\nPergunta: '+r.perg+'\nObjetivo: '+r.obj+'\nVídeo: '+ref(r.v)).join('\n\n');
+ try{await navigator.clipboard.writeText(txt);$('ormsg').textContent='Roteiro copiado. Cole no seu documento.'}
+ catch{const t=el('textarea',{value:txt});document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();$('ormsg').textContent=ok?'Roteiro copiado. Cole no seu documento.':'Não foi possível copiar.'}
+};
+}
 </script>
 </body>
 </html>
