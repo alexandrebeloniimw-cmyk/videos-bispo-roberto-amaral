@@ -88,12 +88,12 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 }
 @media(max-width:560px){#l{grid-template-columns:1fr}#l li:first-child{grid-column:auto;grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.apres{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;max-width:1120px;margin-inline:auto}
+.apres{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;max-width:1000px;margin-inline:auto}
 .apres img{width:100%;height:auto;border-radius:22px;box-shadow:0 40px 80px -35px #000,0 0 70px -30px var(--c)}
 .apres h2{margin-top:0}
 .apres p{max-width:64ch;font-size:1.08rem;line-height:1.7;text-align:justify;hyphens:auto}
 .apres .assina{font:800 1.35rem "Bricolage Grotesque",system-ui,sans-serif;margin-top:28px;text-align:left}
-@media(max-width:760px){.apres{grid-template-columns:1fr}.apres img{max-width:260px}}
+@media(max-width:760px){.apres{grid-template-columns:1fr}.apres img{max-width:170px;margin-inline:auto}}
 #apresentacao{padding:clamp(96px,12vh,130px) var(--x) clamp(36px,6vh,64px);margin:0}
 .bar{flex-wrap:wrap;row-gap:10px}
 .menu{flex-basis:100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
@@ -128,27 +128,6 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 #guia p,#guia li{text-align:justify;hyphens:auto}
 #guia .modelo{text-align:left;padding:14px 16px;border-radius:12px;border:1px dashed rgba(255,255,255,.3)}
 #guia .nota{color:var(--mut);font-size:.9rem;margin-top:18px}
-/* cinema */
-#apresentacao,#apresentacao:target{position:relative;padding-top:104px;padding-bottom:104px;background:radial-gradient(60% 55% at 18% 8%,rgba(242,193,78,.16),transparent 70%),#08070b}
-#apresentacao::before,#apresentacao::after{content:"";position:absolute;left:0;right:0;height:40px;background:repeating-linear-gradient(90deg,transparent 0 10px,#d9d4c7 10px 28px,transparent 28px 38px) center/38px 18px repeat-x #1d1b22;border-block:2px solid #34313c}
-#apresentacao::before{top:0}#apresentacao::after{bottom:0}
-.apres .cartaz{margin:0;padding:10px;border-radius:14px;background:#17141c;border:1px solid #4a3f24;box-shadow:0 50px 90px -40px #000,0 0 80px -34px #f2c14e}
-.apres .luzes{padding:14px;border-radius:8px;background:radial-gradient(circle,#ffe7a8 0 3px,rgba(242,193,78,.45) 4px,transparent 6px) -1px -1px/22px 22px round #2a2112;animation:luzes 1.6s steps(2,jump-none) infinite alternate}
-.apres .cartaz img{display:block;width:100%;height:auto;max-width:none;border-radius:4px;box-shadow:none}
-.apres figcaption{text-align:center;padding:14px 4px 6px}
-.apres figcaption span{display:block;font-size:.85rem;color:#c9c2b2}
-.apres figcaption b{display:block;margin-top:4px;font:800 clamp(1.3rem,2.2vw,1.65rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#f2c14e}
-.claquete{width:190px;margin:0 0 18px}
-.claquete i{display:block;height:20px;border-radius:3px;background:repeating-linear-gradient(115deg,#f4f1ea 0 22px,#15131a 22px 44px);border:1px solid #6d6878}
-.claquete i+i{margin-top:3px}
-.claquete i:first-child{transform-origin:0 100%;transform:rotate(-8deg)}
-#apresentacao.acao .claquete i:first-child{animation:bate .7s ease-in .3s}
-@keyframes bate{0%{transform:rotate(-20deg)}55%{transform:rotate(0)}100%{transform:rotate(-8deg)}}
-.apres .roteiro p:first-of-type{font-size:1.3rem;line-height:1.55;color:#fff}
-.apres .assina{color:#f2c14e;text-align:right;max-width:64ch}
-@keyframes luzes{from{filter:brightness(.82)}to{filter:brightness(1.15)}}
-@media(max-width:760px){#apresentacao,#apresentacao:target{padding-top:76px;padding-bottom:76px}.apres .cartaz{max-width:300px;margin-inline:auto}}
-@media(prefers-reduced-motion:reduce){.apres .luzes{animation:none}.claquete i:first-child{animation:none!important}}
 </style>
 </head>
 <body>
@@ -158,8 +137,8 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
 </div><button class="quadro" id="hq" aria-label="Assistir ao destaque"><img id="hf" alt=""></button></div>
 <section id="apresentacao"><div class="apres">
-<figure class="cartaz"><div class="luzes"><img src="alexandre-prado.jpg" alt="Foto de Alexandre Prado" width="720" height="749"></div><figcaption><span>Apresentado por</span><b>Alexandre Prado</b></figcaption></figure>
-<div class="roteiro"><div class="claquete" aria-hidden="true"><i></i><i></i></div><h2>Apresentação</h2>
+<img src="alexandre-prado.jpg" alt="Foto de Alexandre Prado" width="720" height="749">
+<div><h2>Apresentação</h2>
 <p>Esta página nasceu de uma convicção: o que se prega também pode ser estudado. Em seus vídeos, o Bispo Roberto Amaral trata de teologia, vida cristã, família, discipulado, liderança, cidadania e dos desafios da Igreja em nosso tempo. São reflexões que merecem ser ouvidas outra vez, com calma e com método.</p>
 <p>Reunimos aqui 531 dessas mensagens, organizadas em dez temas, para que o aluno encontre com facilidade o assunto que procura, pelo tema ou por uma palavra do título.</p>
 <p>O propósito é acadêmico. Queremos que os vídeos sirvam como fonte de pesquisa para resumos, resenhas, fichamentos, relatórios, projetos de pesquisa, artigos e trabalhos de conclusão de curso, e também para seminários, estudos de caso, projetos de intervenção, planos de aula e encontros de pequenos grupos.</p>
@@ -858,9 +837,6 @@ $('ord').onclick=()=>{antigas=!antigas;limite=21;$('ord').textContent=antigas?'V
 const barra=()=>$('bar').classList.toggle('solida',scrollY>40||!!$('q').value);
 addEventListener('scroll',barra,{passive:true});$('q').addEventListener('input',barra);
 lista();
-</script>
-<script>
-new IntersectionObserver(([e],o)=>{if(e.isIntersecting){apresentacao.classList.add('acao');o.disconnect()}},{threshold:.35}).observe(document.querySelector('#apresentacao .claquete'));
 </script>
 </body>
 </html>
