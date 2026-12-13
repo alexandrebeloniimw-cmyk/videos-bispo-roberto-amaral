@@ -103,10 +103,19 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 .sermoes a:hover{border-color:var(--c)}
 .sermoes strong{display:block;text-decoration:underline;text-underline-offset:3px}
 .sermoes span{display:block;margin-top:6px;font-size:.92rem;line-height:1.5;color:var(--mut)}
+.bar{flex-wrap:wrap;row-gap:10px}
+.menu{flex-basis:100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.menu a{flex:none;padding:7px 14px;border-radius:40px;background:var(--gl);border:1px solid rgba(255,255,255,.14);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:500}
+.menu a:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 30%,transparent)}
+.menu a:focus-visible{outline-offset:-3px}
+@media(min-width:761px){.menu{flex-wrap:wrap}}
+#apresentacao{padding-top:150px}@media(max-width:760px){#apresentacao{padding-top:168px}}
+#escolha,#apresentacao{scroll-margin-top:0}
+#escolha{scroll-margin-top:130px}
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><span class="marca">Bispo Roberto Amaral</span><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"></header>
+<header class="bar" id="bar"><span class="marca">Bispo Roberto Amaral</span><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"><nav class="menu" aria-label="Menu principal"><a href="#apresentacao">Apresentação</a><a href="#escolha">Vídeos</a><a href="https://alexandrebeloniimw-cmyk.github.io/revistateologicoministerialiwecascadura2026/acervo.html" target="_blank" rel="noopener">Acervo de artigos acadêmicos ↗</a><a href="https://alexandrebeloniimw-cmyk.github.io/laboratorio-projeto-pesquisa/" target="_blank" rel="noopener">Laboratório ↗</a><a href="https://www.metodista.org.br/sermoes-de-john-wesley-disponiveis-para-download/" target="_blank" rel="noopener">Sermões de Wesley ↗</a><a href="https://metodistalivre.org.br/sermoes-de-wesley/" target="_blank" rel="noopener">Sermões de Wesley (Livre) ↗</a></nav></header>
 <section id="apresentacao"><div class="apres">
 <img src="alexandre-prado.jpg" alt="Foto de Alexandre Prado" width="720" height="749">
 <div><h2>Apresentação</h2>
