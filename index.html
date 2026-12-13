@@ -104,6 +104,10 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 #apresentacao{padding-top:150px}@media(max-width:760px){#apresentacao{padding-top:168px}}
 #escolha,#apresentacao{scroll-margin-top:0}
 #escolha{scroll-margin-top:130px}
+#panorama{margin:4px 0 30px;padding:22px 26px;border-radius:20px;background:var(--gl);border-left:5px solid var(--c);max-width:900px}
+#panorama h3{margin:0 0 8px;font:800 1.15rem "Bricolage Grotesque",system-ui,sans-serif}
+#panorama p{margin:0;text-align:justify;hyphens:auto;line-height:1.7}
+#panorama small{display:block;margin-top:12px;color:var(--mut);line-height:1.5}
 </style>
 </head>
 <body>
@@ -125,6 +129,7 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <section id="escolha"><h2>O que você quer ouvir hoje?</h2><p class="sub">Dez temas, 531 mensagens.</p><div id="temas"></div></section>
 <section id="acervo">
 <div class="cab"><div><h2 id="titulo"></h2><p class="sub" id="n" aria-live="polite"></p></div><button class="btn" id="ord">Ver as mais antigas</button></div>
+<div id="panorama"><h3>Panorama do tema</h3><p id="pan"></p><small>Síntese elaborada a partir dos resumos gerados pelo NotebookLM (inteligência artificial). Serve para orientar a pesquisa: cite sempre o que ouvir no próprio vídeo.</small></div>
 <ul id="l"></ul>
 <p id="vazio" hidden>Nenhum título com essas palavras. Tente uma palavra só, como "fé" ou "família".</p>
 <button class="btn" id="mais">Mostrar mais</button>
@@ -675,6 +680,7 @@ HuZnefKsNH8|01 DEUS EXISTE BQ
 <script>
 const T='CPTCTCVVPVCCCPCLLLLLLLDVDVVCCVCGFGVLPFDGGCDCGCVCLVDTSVTCTCTTVCCCVCGPVCSSSSSSGVVVFCGTTTDSVTVCTVVVVVPVLDDVVFVSVVVVVVCCCCCCCCCFBFFCCCCCCCCBCCCCCCCCCVVVVVVDVLVVVVVLCLLLPPPPPPPPPPPPPPVCCCCPFGCFTGPGVCFLGPFVTVVVVVVVVCCCCCCCCSSSSSSSSSSSSSSSSSSSSSFSSTFSVSLSGSGSBGSSSSSTVGPDDTVVVLVTVTVGLPVTLVPCTVCVPGFGCVBVGVFVTLDTVVVVVFCSSTLVDTSSVCCCVTVSTTVVVTTTBTFVFLGLVVVVVVVFLLLVVVLGLLVTFLLLVGVVBVLLTLVTLLLFVLBLLLVFVLLLCVLVVPFLFVBVVDLVVBVLLDTTLGVVVVDDDTBTTBTTLVCTLCTCVLVLCLVVBBVVVVLCVVLCPPVVVVCCBBDFCVFVVTTVV-TBTTTTTFTTTTCTTTFTCTTTTTTTTTTTTTTTTTTTTTTTTTTT';
 const TEMAS={F:['familia','Família','#c2334d'],T:['teologia','Teologia','#2f56c4'],V:['vida-crista','Vida Cristã','#0f8a66'],D:['datas','Datas Comemorativas','#b0700a'],L:['lideranca','Liderança','#6d43c9'],C:['politica','Política e Cidadania','#0c7f9b'],G:['geopolitica','Geopolítica e Israel','#bd561a'],P:['batalha-espiritual','Pecados e Batalha Espiritual','#a3246c'],S:['discipulado','Discipulado','#57821c'],B:['boletins','Boletins e Lives','#53637d']};
+const PANORAMA={"F": "Neste tema, o Bispo apresenta Deus, a Bíblia e a família tradicional como pilares da sociedade, e entende que pais e mães devem refletir o amor e a disciplina de Deus. Critica o aborto, a chamada ideologia de gênero e outras ideias modernas, e defende o casamento entre homem e mulher. Trata também do diálogo entre gerações e do cuidado com a juventude.", "T": "As mensagens tratam da doutrina cristã evangélica: a autoridade da Bíblia, a Trindade, a pessoa e a obra de Jesus Cristo, a ação do Espírito Santo na Igreja e o arrependimento para a salvação. Alertam contra falsos evangelhos e a secularização e abordam a escatologia: o juízo, a consumação dos tempos e a nova criação.", "V": "Aqui estão as mensagens sobre a fé no cotidiano: a oração, a Palavra de Deus e uma espiritualidade saudável, marcada pelo altruísmo, pelo serviço voluntário e pelo cumprimento da missão. Aparecem ainda o cuidado com o meio ambiente, o bom uso do tempo e os relacionamentos fundados na fidelidade e no amor ao próximo.", "D": "Reflexões ligadas ao calendário. O Bispo defende que o Natal e a Páscoa exaltem a encarnação, a morte e a ressurreição de Cristo, acima do apelo comercial. Convida a deixar superstições e excessos e a cultivar a comunhão com Deus, o planejamento e a oração. Há também temas de cidadania e da atualidade.", "L": "Mensagens sobre liderança e vida da Igreja: vocação pastoral, dons ministeriais (ensino, profecia, evangelização), participação dos leigos e voluntários e pregação bíblica centrada em Cristo. O Bispo valoriza a organização, o planejamento e a capacitação, e combate o improviso, o abuso de poder e o paternalismo.", "C": "O Bispo defende uma cidadania cristã ativa e apresenta a fé evangélica como resposta aos problemas morais, espirituais e sociais do Brasil. Critica o esquerdismo, o progressismo e a corrupção, denuncia a impunidade, o narcotráfico e falhas da justiça, e chama os fiéis a protestar pacificamente e a votar segundo princípios judaico-cristãos.", "G": "As mensagens leem acontecimentos históricos, geopolíticos e sociais à luz de passagens bíblicas. Tratam de conflitos internacionais, crises sanitárias e políticas e do avanço de ideias seculares, relacionando-os com profecias sobre o fim dos tempos. Apontam a família, a fé e a Palavra de Deus como guias morais.", "P": "O tema reúne mensagens sobre vida ética e luta contra o pecado: inveja, avareza, gula, luxúria, preguiça, orgulho e mentira. Discutem também a passividade social, a idolatria, a fofoca e os jogos de azar, e recomendam humildade, trabalho honesto, fervor espiritual e cidadania consciente.", "S": "O discipulado é apresentado como essencial, e não opcional, para a vida, o crescimento e a restauração da Igreja, com base na Bíblia e no exemplo de Jesus. Pede relacionamento, compromisso e renúncia, pessoalmente, em pequenos grupos ou nos lares, e visa formar discípulos que sejam cidadãos conscientes.", "B": "Boletins, mensagens pastorais e transmissões da Sexta Região Eclesiástica da Igreja Metodista Wesleyana. Tratam de evangelização, avivamento e gratidão, homenageiam nomes como Billy Graham e o trabalho de pastores e obreiros na pandemia, e divulgam eventos, congressos e ações sociais."};
 const EXTRA={'LaWM8R3tv7Y':'Influência nos relacionamentos','SSnm5jJtLyY':'Copa do Mundo, corrupção e urnas','hAzGGOl_dsc':'A videira e o discipulado','Ybzapf1-mq0':'Viver de modo digno da vocação (Efésios 4)'};
 const V=document.getElementById('d').textContent.trim().split('\n').map((s,i)=>{const [id,t]=s.split('|');return{id,t,k:T[i]}}).filter(v=>v.k!=='-');
 const num=v=>{const m=v.t.match(/^(\d\d) (?!de )/);return m&&+m[1]<=36?+m[1]:v.id==='JMmJPm9xYLU'?37:0};
@@ -714,11 +720,12 @@ function lista(){
  if(antigas)r.reverse();
  document.documentElement.style.setProperty('--c',TEMAS[tema][2]);
  $('titulo').textContent=q?'Resultado da busca':TEMAS[tema][1];
+ $('panorama').hidden=!!q;$('pan').textContent=PANORAMA[tema];
  $('n').textContent=r.length+(r.length===1?' mensagem':' mensagens');
  $('l').replaceChildren(...r.slice(0,limite).map((v,i)=>{const li=el('li');li.append(card(v,r,i===0));return li}));
  $('vazio').hidden=!!r.length;$('mais').hidden=r.length<=limite;
- for(const id of ['hero','escolha','sec-serie'])$(id).hidden=!!q;
- $('acervo').style.paddingTop=q?'90px':'';
+ for(const id of ['apresentacao','hero','escolha','sec-serie'])$(id).hidden=!!q;
+ $('acervo').style.paddingTop=q?'170px':'';
  for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k===tema);
 }
 for(const [k,[slug,nome,cor]] of Object.entries(TEMAS)){
