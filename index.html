@@ -92,12 +92,6 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 }
 @media(max-width:560px){#l{grid-template-columns:1fr}#l li:first-child{grid-column:auto;grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.apres{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;max-width:1000px;margin-inline:auto}
-.apres img{width:100%;height:auto;border-radius:22px;box-shadow:0 40px 80px -35px #000,0 0 70px -30px var(--c)}
-.apres h2{margin-top:0}
-.apres p{max-width:64ch;font-size:1.08rem;line-height:1.7;text-align:justify;hyphens:auto}
-.apres .assina{font:800 1.35rem "Bricolage Grotesque",system-ui,sans-serif;margin-top:28px;text-align:left}
-@media(max-width:760px){.apres{grid-template-columns:1fr}.apres img{max-width:170px;margin-inline:auto}}
 #apresentacao{padding:clamp(96px,12vh,130px) var(--x) clamp(36px,6vh,64px);margin:0}
 .bar{flex-wrap:wrap;row-gap:10px}
 .menu{flex-basis:100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
@@ -154,6 +148,19 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
  #l .card span{border-radius:10px}
  #l .card b,#l li:first-child>.card b{font:600 .82rem/1.3 Figtree,system-ui,sans-serif;padding:6px 2px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 }
+.apres{max-width:720px;margin-inline:auto}
+.apres h2{margin:0 0 12px;font-size:1.1rem;color:var(--mut);letter-spacing:0}
+.apres .chamada{font:800 clamp(1.5rem,3.4vw,2.1rem)/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-align:left;text-wrap:balance}
+.apres p{margin:0 0 14px;line-height:1.7;text-align:justify;hyphens:auto}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.atalhos span{color:var(--mut);font-size:.92rem;margin-right:2px}
+.atalhos a{padding:6px 14px;border-radius:40px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600}
+.atalhos a:hover{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.mais-texto summary{cursor:pointer;font-weight:700;padding:4px 0}
+.mais-texto[open] summary{margin-bottom:12px}
+.apres .assina{display:flex;align-items:center;gap:12px;margin:20px 0 0;text-align:left;font:700 1.05rem "Bricolage Grotesque",system-ui,sans-serif}
+.assina img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid rgba(255,255,255,.35)}
+#guia details{scroll-margin-top:150px}
 </style>
 </head>
 <body>
@@ -163,14 +170,17 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
 </div><button class="quadro" id="hq" aria-label="Assistir ao destaque"><img id="hf" alt=""></button></div>
 <section id="apresentacao"><div class="apres">
-<img src="alexandre-prado.jpg" alt="Foto de Alexandre Prado" width="720" height="749">
-<div><h2>Apresentação</h2>
-<p>Esta página nasceu de uma convicção: o que se prega também pode ser estudado. Em seus vídeos, o Bispo Roberto Amaral trata de teologia, vida cristã, família, discipulado, liderança, cidadania e dos desafios da Igreja em nosso tempo. São reflexões que merecem ser ouvidas outra vez, com calma e com método.</p>
-<p>Reunimos aqui 531 dessas mensagens, organizadas em dez temas, para que o aluno encontre com facilidade o assunto que procura, pelo tema ou por uma palavra do título.</p>
+<h2>Apresentação</h2>
+<p class="chamada">O que se prega também pode ser estudado.</p>
+<p>Reunimos 531 mensagens do Bispo Roberto Amaral, organizadas em dez temas, para servir de fonte de pesquisa acadêmica. Procure pelo tema ou por uma palavra do título.</p>
+<nav class="atalhos" aria-label="Como fazer cada trabalho"><span>Veja como fazer:</span><a href="#guia" data-g="0">Resumo</a><a href="#guia" data-g="1">Resenha</a><a href="#guia" data-g="2">Fichamento</a><a href="#guia" data-g="3">Relatório</a><a href="#guia" data-g="4">Citação</a></nav>
+<details class="mais-texto"><summary>Ler a apresentação completa</summary>
+<p>Em seus vídeos, o Bispo Roberto Amaral trata de teologia, vida cristã, família, discipulado, liderança, cidadania e dos desafios da Igreja em nosso tempo. São reflexões que merecem ser ouvidas outra vez, com calma e com método.</p>
 <p>O propósito é acadêmico. Queremos que os vídeos sirvam como fonte de pesquisa para resumos, resenhas, fichamentos, relatórios, projetos de pesquisa, artigos e trabalhos de conclusão de curso, e também para seminários, estudos de caso, projetos de intervenção, planos de aula e encontros de pequenos grupos.</p>
 <p>Pesquisar é mais do que assistir. Exige anotar, confrontar o que se ouviu com as Escrituras e com a bibliografia, distinguir opinião de dado e indicar a fonte. Citar não obriga a concordar com tudo, mas obriga a ser fiel ao que foi dito.</p>
-<p>Que este acervo ajude nossos alunos a unir estudo e fé, sala de aula e vida da Igreja. Boa pesquisa!</p>
-<p class="assina">Alexandre Prado</p></div></div></section>
+<p>Que este acervo ajude nossos alunos a unir estudo e fé, sala de aula e vida da Igreja. Boa pesquisa!</p></details>
+<p class="assina"><img src="alexandre-prado.jpg" alt="Foto de Alexandre Prado" width="64" height="64"><span>Alexandre Prado</span></p>
+</div></section>
 <main>
 <section id="escolha"><h2>O que você quer ouvir hoje?</h2><p class="sub">Dez temas, 531 mensagens.</p><div id="temas"></div></section>
 <section id="acervo">
@@ -905,6 +915,9 @@ bm.onclick=()=>abrirMenu(!bar.classList.contains('aberto'));
 menu.addEventListener('click',e=>{if(e.target.closest('a'))abrirMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')abrirMenu(false)});
 document.addEventListener('click',e=>{if(!bar.contains(e.target))abrirMenu(false)});}
+</script>
+<script>
+document.querySelector('.atalhos').addEventListener('click',e=>{const a=e.target.closest('a[data-g]');if(!a)return;e.preventDefault();const d=document.querySelectorAll('#guia details')[a.dataset.g];d.open=true;d.scrollIntoView()});
 </script>
 </body>
 </html>
