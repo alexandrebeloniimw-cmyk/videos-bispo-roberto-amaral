@@ -216,10 +216,10 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <details><summary>Como referenciar e citar um vídeo</summary><div>
 <p><strong>Normas:</strong> ABNT NBR 6023 (referências) e NBR 10520:2023 (citações).</p>
 <h4>Referência</h4>
-<p class="modelo">PRIMEIRA palavra do título e restante do título. [<i>S. l.</i>: <i>s. n.</i>], ano. 1 vídeo (duração). Publicado pelo canal Nome do canal. Disponível em: endereço do vídeo. Acesso em: dia mês abreviado ano.</p>
-<p>Alguns orientadores pedem a entrada pelo nome do pregador (AMARAL, Roberto.). Combine antes e use o mesmo padrão no trabalho todo.</p>
+<p class="modelo">AMARAL, Roberto. <b>Título do vídeo</b>. [<i>S. l.</i>: <i>s. n.</i>], ano. 1 vídeo (duração). Publicado pelo canal Nome do canal. Disponível em: endereço do vídeo. Acesso em: dia mês abreviado ano.</p>
+<p>Primeiro o autor (SOBRENOME, Nome), depois o título em destaque. Use o mesmo padrão no trabalho todo.</p>
 <h4>Citação no texto</h4>
-<ul><li>Indireta (com as suas palavras): indique a autoria ou o título e o ano, de acordo com a referência.</li>
+<ul><li>Indireta (com as suas palavras): sobrenome do autor e ano, como em (Amaral, ano).</li><li>Se usar mais de um vídeo do mesmo ano, diferencie com letras depois do ano (a, b), na citação e na referência.</li>
 <li>Direta (palavras exatas): acrescente o momento do vídeo, em minutos e segundos, depois do ano.</li>
 <li>Até três linhas: entre aspas, no próprio parágrafo. Mais de três linhas: parágrafo com recuo (recomendam-se 4 cm), letra menor, espaço simples e sem aspas.</li></ul>
 </div></details>
@@ -238,7 +238,7 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <h4>Referência (lista final do trabalho)</h4><p id="rref" class="pronto"></p><button type="button" class="btn p" data-copia="rref">Copiar referência</button>
 <h4>Citação no texto</h4><p id="rcit" class="pronto"></p><button type="button" class="btn" data-copia="rcit">Copiar citação</button>
 <p class="dica" role="status" id="rmsg"></p>
-<p class="dica">Entrada pelo título, conforme a NBR 6023. Confira as maiúsculas de nomes próprios e o modelo do seu curso.</p></section>
+<p class="dica">Usando dois vídeos do mesmo ano, acrescente a, b depois do ano. Na citação direta, inclua o momento do vídeo. Confira as maiúsculas de nomes próprios.</p></section>
 </div></dialog>
 <script type="text/plain" id="d">
 wpnkGDGZd5o|11 de dezembro de 2026|2026|9
@@ -791,29 +791,28 @@ function grande(img,id){img.onload=()=>{if(img.naturalWidth<=120)img.src=thumb(i
 let tema=Object.keys(TEMAS).find(k=>'#'+TEMAS[k][0]===location.hash)||'F',antigas=false,limite=21,destaque,fila=[],pos=0;
 const MESES=['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'];
 const PROPRIOS=['Deus','Jesus','Cristo','Espírito Santo','Bíblia','Israel','Brasil','Satanás','Moisés','Davi','Paulo','Pedro','Abraão','Jacó','José','Elias','Daniel','Ester','Jerusalém','Natal','Páscoa'];
-const CURTAS=['a','o','as','os','um','uma','de','do','da','em','no','na','se','é','e','que','por','com','sem','meu','seu','não','só','já','eu','há'];
 let atual;
-function entrada(t){
- const p=t.trim().replace(/[.\s]+$/,'').split(/\s+/);
- const n=p.length>1&&(CURTAS.includes(p[0].toLocaleLowerCase('pt'))||/^\d+$/.test(p[0]))?2:1;
- let resto=p.slice(n).join(' ');
- if(t===t.toLocaleUpperCase('pt')){
-  resto=resto.toLocaleLowerCase('pt');
-  for(const x of PROPRIOS)resto=resto.replace(new RegExp('(?<![\\p{L}])'+x+'(?![\\p{L}])','giu'),x);
+function titulo(t){
+ let r=t.trim().replace(/[.\s]+$/,'');
+ if(r===r.toLocaleUpperCase('pt')){
+  r=r.toLocaleLowerCase('pt');
+  for(const x of PROPRIOS)r=r.replace(new RegExp('(?<![\\p{L}])'+x+'(?![\\p{L}])','giu'),x);
  }
- const ini=p.slice(0,n).join(' ').toLocaleUpperCase('pt');
- const chave=n===2?p[0][0].toLocaleUpperCase('pt')+p[0].slice(1).toLocaleLowerCase('pt')+' '+p[1].toLocaleLowerCase('pt'):p[0][0].toLocaleUpperCase('pt')+p[0].slice(1).toLocaleLowerCase('pt');
- return{titulo:(ini+' '+resto).trim(),chave:chave+(p.length>n?' [...]':'')};
+ return r.replace(/(^[^\p{L}]*|[?!.]\s+)(\p{Ll})/gu,(m,a,l)=>a+l.toLocaleUpperCase('pt'));
 }
 function referencia(){
  if(!atual)return;
- const {titulo,chave}=entrada(atual.t),ano=atual.a||'[20--]',d=atual.m,h=new Date();
- $('rref').textContent=titulo+(/[?!]$/.test(titulo)?'':'.')+' [S. l.: s. n.], '+ano+'. 1 vídeo'+(d?' ('+d+' min)':'')+'. Publicado pelo canal Bispo Roberto Amaral. Disponível em: https://www.youtube.com/watch?v='+atual.id+'. Acesso em: '+h.getDate()+' '+MESES[h.getMonth()]+' '+h.getFullYear()+'.';
- $('rcit').textContent='('+chave+', '+ano+')';
+ const ano=atual.a||'[20--]',d=atual.m,h=new Date(),t=titulo(atual.t),p=t.indexOf(':'),forte=p>0?t.slice(0,p):t,resto=p>0?t.slice(p):'';
+ $('rref').replaceChildren('AMARAL, Roberto. ',el('b',{textContent:forte}),resto+(/[?!]$/.test(t)?'':'.')+' [S. l.: s. n.], '+ano+'. 1 vídeo'+(d?' ('+d+' min)':'')+'. Publicado pelo canal Bispo Roberto Amaral. Disponível em: https://www.youtube.com/watch?v='+atual.id+'. Acesso em: '+h.getDate()+' '+MESES[h.getMonth()]+' '+h.getFullYear()+'.');
+ $('rcit').textContent='(Amaral, '+ano+')';
 }
 for(const b of document.querySelectorAll('[data-copia]'))b.onclick=async()=>{
- const alvo=$(b.dataset.copia);let ok=true;
- try{await navigator.clipboard.writeText(alvo.textContent)}catch{getSelection().selectAllChildren(alvo);ok=document.execCommand('copy')}
+ const alvo=$(b.dataset.copia),txt=alvo.textContent,html=alvo.innerHTML;let ok=true;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([txt],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})])}
+ catch{
+  const f=e=>{e.clipboardData.setData('text/plain',txt);e.clipboardData.setData('text/html',html);e.preventDefault()};
+  getSelection().selectAllChildren(alvo);document.addEventListener('copy',f);ok=document.execCommand('copy');document.removeEventListener('copy',f);
+ }
  $('rmsg').textContent=ok?'Copiado. Agora é só colar no seu trabalho.':'Não foi possível copiar. Selecione o texto e copie.';
 };
 function tocar(v){
