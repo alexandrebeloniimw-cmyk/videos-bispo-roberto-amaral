@@ -88,6 +88,12 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 }
 @media(max-width:560px){#l{grid-template-columns:1fr}#l li:first-child{grid-column:auto;grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.apres{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;max-width:1120px;margin-inline:auto}
+.apres img{width:100%;height:auto;border-radius:22px;box-shadow:0 40px 80px -35px #000,0 0 70px -30px var(--c)}
+.apres h2{margin-top:0}
+.apres p{max-width:64ch;font-size:1.08rem;line-height:1.7;text-align:justify;hyphens:auto}
+.apres .assina{font:800 1.35rem "Bricolage Grotesque",system-ui,sans-serif;margin-top:28px;text-align:left}
+@media(max-width:760px){.apres{grid-template-columns:1fr}.apres img{max-width:260px}}
 </style>
 </head>
 <body>
@@ -97,6 +103,15 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
 </div><button class="quadro" id="hq" aria-label="Assistir ao destaque"><img id="hf" alt=""></button></div>
 <main>
+<section id="apresentacao"><div class="apres">
+<img src="alexandre-prado.jpg" alt="Foto de Alexandre Prado" width="720" height="749">
+<div><h2>Apresentação</h2>
+<p>Esta página nasceu de uma convicção: o que se prega também pode ser estudado. Em seus vídeos, o Bispo Roberto Amaral trata de teologia, vida cristã, família, discipulado, liderança, cidadania e dos desafios da Igreja em nosso tempo. São reflexões que merecem ser ouvidas outra vez, com calma e com método.</p>
+<p>Reunimos aqui 531 dessas mensagens, organizadas em dez temas, para que o aluno encontre com facilidade o assunto que procura, pelo tema ou por uma palavra do título.</p>
+<p>O propósito é acadêmico. Queremos que os vídeos sirvam como fonte de pesquisa para resumos, resenhas, fichamentos, relatórios, projetos de pesquisa, artigos e trabalhos de conclusão de curso, e também para seminários, estudos de caso, projetos de intervenção, planos de aula e encontros de pequenos grupos.</p>
+<p>Pesquisar é mais do que assistir. Exige anotar, confrontar o que se ouviu com as Escrituras e com a bibliografia, distinguir opinião de dado e indicar a fonte. Citar não obriga a concordar com tudo, mas obriga a ser fiel ao que foi dito.</p>
+<p>Que este acervo ajude nossos alunos a unir estudo e fé, sala de aula e vida da Igreja. Boa pesquisa!</p>
+<p class="assina">Alexandre Prado</p></div></div></section>
 <section id="escolha"><h2>O que você quer ouvir hoje?</h2><p class="sub">Dez temas, 531 mensagens.</p><div id="temas"></div></section>
 <section id="acervo">
 <div class="cab"><div><h2 id="titulo"></h2><p class="sub" id="n" aria-live="polite"></p></div><button class="btn" id="ord">Ver as mais antigas</button></div>
