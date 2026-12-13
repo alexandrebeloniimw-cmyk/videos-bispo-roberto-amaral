@@ -94,15 +94,11 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 .apres p{max-width:64ch;font-size:1.08rem;line-height:1.7;text-align:justify;hyphens:auto}
 .apres .assina{font:800 1.35rem "Bricolage Grotesque",system-ui,sans-serif;margin-top:28px;text-align:left}
 @media(max-width:760px){.apres{grid-template-columns:1fr}.apres img{max-width:260px}}
+#apresentacao{padding:clamp(96px,12vh,130px) var(--x) clamp(36px,6vh,64px);margin:0}
 </style>
 </head>
 <body>
 <header class="bar" id="bar"><span class="marca">Bispo Roberto Amaral</span><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"></header>
-<div class="hero" id="hero"><img id="hi" alt=""><div>
-<h1 id="ht"></h1><p id="hp"></p>
-<div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
-</div><button class="quadro" id="hq" aria-label="Assistir ao destaque"><img id="hf" alt=""></button></div>
-<main>
 <section id="apresentacao"><div class="apres">
 <img src="alexandre-prado.jpg" alt="Foto de Alexandre Prado" width="720" height="749">
 <div><h2>Apresentação</h2>
@@ -112,6 +108,11 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <p>Pesquisar é mais do que assistir. Exige anotar, confrontar o que se ouviu com as Escrituras e com a bibliografia, distinguir opinião de dado e indicar a fonte. Citar não obriga a concordar com tudo, mas obriga a ser fiel ao que foi dito.</p>
 <p>Que este acervo ajude nossos alunos a unir estudo e fé, sala de aula e vida da Igreja. Boa pesquisa!</p>
 <p class="assina">Alexandre Prado</p></div></div></section>
+<div class="hero" id="hero"><img id="hi" alt=""><div>
+<h1 id="ht"></h1><p id="hp"></p>
+<div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
+</div><button class="quadro" id="hq" aria-label="Assistir ao destaque"><img id="hf" alt=""></button></div>
+<main>
 <section id="escolha"><h2>O que você quer ouvir hoje?</h2><p class="sub">Dez temas, 531 mensagens.</p><div id="temas"></div></section>
 <section id="acervo">
 <div class="cab"><div><h2 id="titulo"></h2><p class="sub" id="n" aria-live="polite"></p></div><button class="btn" id="ord">Ver as mais antigas</button></div>
