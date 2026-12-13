@@ -132,10 +132,32 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 #guia p,#guia li{text-align:justify;hyphens:auto}
 #guia .modelo{text-align:left;padding:14px 16px;border-radius:12px;border:1px dashed rgba(255,255,255,.3)}
 #guia .nota{color:var(--mut);font-size:.9rem;margin-top:18px}
+#bm{display:none}
+#panorama{padding:0}
+#panorama summary{cursor:pointer;padding:14px 20px;font-weight:700}
+#panorama[open] summary{border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:14px}
+#panorama #pan,#panorama small{padding:0 22px}
+#panorama small{padding-bottom:18px}
+#panorama:not([open]){max-width:max-content}
+@media(max-width:760px){
+ .bar{gap:10px}
+ .bar .marca{order:1;flex:1}
+ #bm{display:block;order:2;padding:8px 16px;border-radius:40px;background:var(--gl);border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:.95rem}
+ #q{order:3;width:100%}
+ .bar .menu{order:4;display:none;flex-direction:column;overflow:visible;max-height:calc(100svh - 140px);overflow-y:auto}
+ .bar.aberto{background:color-mix(in srgb,var(--bg) 96%,#000)}
+ .bar.aberto .menu{display:flex}
+ .bar .menu a{padding:12px 18px;font-size:1rem;border-radius:12px}
+ .hero{padding-top:138px}
+ #l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+ #l li:first-child{grid-column:auto;grid-row:auto}
+ #l .card span{border-radius:10px}
+ #l .card b,#l li:first-child>.card b{font:600 .82rem/1.3 Figtree,system-ui,sans-serif;padding:6px 2px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+}
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><span class="marca">Púlpito e Pesquisa</span><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"><nav class="menu" aria-label="Menu principal"><a href="#apresentacao">Apresentação</a><a href="#escolha">Vídeos</a><a href="#guia">Guia de trabalhos</a><a href="https://alexandrebeloniimw-cmyk.github.io/revistateologicoministerialiwecascadura2026/acervo.html" target="_blank" rel="noopener">Acervo de artigos acadêmicos ↗</a><a href="https://alexandrebeloniimw-cmyk.github.io/laboratorio-projeto-pesquisa/" target="_blank" rel="noopener">Laboratório ↗</a><a href="https://www.metodista.org.br/sermoes-de-john-wesley-disponiveis-para-download/" target="_blank" rel="noopener">Sermões de Wesley ↗</a><a href="https://metodistalivre.org.br/sermoes-de-wesley/" target="_blank" rel="noopener">Sermões de Wesley (Livre) ↗</a></nav></header>
+<header class="bar" id="bar"><span class="marca">Púlpito e Pesquisa</span><button type="button" id="bm" aria-expanded="false" aria-controls="menu">☰ Menu</button><input id="q" type="search" placeholder="Procurar uma mensagem" aria-label="Procurar pelo título"><nav class="menu" id="menu" aria-label="Menu principal"><a href="#apresentacao">Apresentação</a><a href="#escolha">Vídeos</a><a href="#guia">Guia de trabalhos</a><a href="https://alexandrebeloniimw-cmyk.github.io/revistateologicoministerialiwecascadura2026/acervo.html" target="_blank" rel="noopener">Acervo de artigos acadêmicos ↗</a><a href="https://alexandrebeloniimw-cmyk.github.io/laboratorio-projeto-pesquisa/" target="_blank" rel="noopener">Laboratório ↗</a><a href="https://www.metodista.org.br/sermoes-de-john-wesley-disponiveis-para-download/" target="_blank" rel="noopener">Sermões de Wesley ↗</a><a href="https://metodistalivre.org.br/sermoes-de-wesley/" target="_blank" rel="noopener">Sermões de Wesley (Livre) ↗</a></nav></header>
 <div class="hero" id="hero"><img id="hi" alt=""><div class="mastro"><h1>Púlpito e Pesquisa</h1><p>Mensagens do Bispo Roberto Amaral como fonte de pesquisa acadêmica</p></div><div>
 <h2 id="ht"></h2><p id="hp"></p>
 <div class="acoes"><button class="btn p" id="ha">▶ Assistir agora</button><button class="btn" id="hs">Sortear outra</button></div>
@@ -153,7 +175,7 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <section id="escolha"><h2>O que você quer ouvir hoje?</h2><p class="sub">Dez temas, 531 mensagens.</p><div id="temas"></div></section>
 <section id="acervo">
 <div class="cab"><div><h2 id="titulo"></h2><p class="sub" id="n" aria-live="polite"></p></div><button class="btn" id="ord">Ver as mais antigas</button></div>
-<div id="panorama"><h3>Apresentação do tema</h3><div id="pan"></div><small><strong>Texto de autoria de Alexandre Prado.</strong> Não é permitido copiá-lo nem parafraseá-lo. Esta apresentação serve apenas para orientar a escolha dos vídeos: a pesquisa deve se basear nas próprias mensagens, assistidas e citadas diretamente pelo pesquisador.</small></div>
+<details id="panorama"><summary>Ler o resumo do tema</summary><div id="pan"></div><small><strong>Texto de autoria de Alexandre Prado.</strong> Não é permitido copiá-lo nem parafraseá-lo. Esta apresentação serve apenas para orientar a escolha dos vídeos: a pesquisa deve se basear nas próprias mensagens, assistidas e citadas diretamente pelo pesquisador.</small></details>
 <ul id="l"></ul>
 <p id="vazio" hidden>Nenhum título com essas palavras. Tente uma palavra só, como "fé" ou "família".</p>
 <button class="btn" id="mais">Mostrar mais</button>
@@ -788,7 +810,7 @@ const $=x=>document.getElementById(x);
 const el=(t,p={})=>Object.assign(document.createElement(t),p);
 const thumb=(id,q)=>'https://i.ytimg.com/vi/'+id+'/'+q+'.jpg';
 function grande(img,id){img.onload=()=>{if(img.naturalWidth<=120)img.src=thumb(id,'hqdefault')};img.onerror=()=>{img.onerror=null;img.src=thumb(id,'hqdefault')};img.src=thumb(id,'maxresdefault')}
-let tema=Object.keys(TEMAS).find(k=>'#'+TEMAS[k][0]===location.hash)||'F',antigas=false,limite=21,destaque,fila=[],pos=0;
+let tema=Object.keys(TEMAS).find(k=>'#'+TEMAS[k][0]===location.hash)||'F',antigas=false,limite=matchMedia('(max-width:760px)').matches?10:21,destaque,fila=[],pos=0;
 const MESES=['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'];
 const PROPRIOS=['Deus','Jesus','Cristo','Espírito Santo','Bíblia','Israel','Brasil','Satanás','Moisés','Davi','Paulo','Pedro','Abraão','Jacó','José','Elias','Daniel','Ester','Jerusalém','Natal','Páscoa'];
 let atual;
@@ -838,6 +860,7 @@ function card(v,l,big){
 function destacar(v){
  destaque=v;$('hi').src=thumb(v.id,'hqdefault');grande($('hf'),v.id);$('ht').textContent=EXTRA[v.id]||v.t;$('hp').textContent='Do tema '+TEMAS[v.k][1];
 }
+function passo(n){return matchMedia('(max-width:760px)').matches?10:n}
 function lista(){
  const q=norm($('q').value.trim());
  const r=V.filter(v=>q?norm(v.t+' '+(EXTRA[v.id]||'')).includes(q):v.k===tema);
@@ -857,7 +880,7 @@ for(const [k,[slug,nome,cor]] of Object.entries(TEMAS)){
  const img=el('img',{alt:'',loading:'lazy'});grande(img,capa.id);
  const s=el('span',{textContent:nome});s.append(el('small',{textContent:l.length+' mensagens'}));
  b.append(img,s);
- b.onclick=()=>{const mesmo=tema===k;tema=k;limite=21;history.replaceState(null,'','#'+slug);lista();
+ b.onclick=()=>{const mesmo=tema===k;tema=k;if(!mesmo)$('panorama').open=false;limite=passo(21);history.replaceState(null,'','#'+slug);lista();
   if(mesmo)$('acervo').scrollIntoView();
   else if(innerWidth<=760)setTimeout(()=>$('temas').scrollTo({left:b.offsetLeft-$('temas').offsetLeft,behavior:'smooth'}),450)};
  $('temas').append(b);
@@ -868,12 +891,20 @@ const escolhiveis=V.filter(v=>!comData(v)&&!num(v));
 destacar(escolhiveis[0]);
 $('hq').onclick=$('ha').onclick=()=>abrir(destaque,escolhiveis);
 $('hs').onclick=()=>destacar(escolhiveis[Math.floor(Math.random()*escolhiveis.length)]);
-$('q').oninput=()=>{limite=21;lista();scrollTo({top:0,behavior:'instant'})};
-$('mais').onclick=()=>{limite+=24;lista()};
-$('ord').onclick=()=>{antigas=!antigas;limite=21;$('ord').textContent=antigas?'Ver as mais recentes':'Ver as mais antigas';lista()};
+$('q').oninput=()=>{limite=passo(21);lista();scrollTo({top:0,behavior:'instant'})};
+$('mais').onclick=()=>{limite+=passo(24);lista()};
+$('ord').onclick=()=>{antigas=!antigas;limite=passo(21);$('ord').textContent=antigas?'Ver as mais recentes':'Ver as mais antigas';lista()};
 const barra=()=>$('bar').classList.toggle('solida',scrollY>40||!!$('q').value);
 addEventListener('scroll',barra,{passive:true});$('q').addEventListener('input',barra);
 lista();
+</script>
+<script>
+{const bar=document.getElementById('bar'),bm=document.getElementById('bm'),menu=document.getElementById('menu');
+const abrirMenu=v=>{bar.classList.toggle('aberto',v);bm.setAttribute('aria-expanded',v);bm.textContent=v?'✕ Fechar':'☰ Menu'};
+bm.onclick=()=>abrirMenu(!bar.classList.contains('aberto'));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))abrirMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')abrirMenu(false)});
+document.addEventListener('click',e=>{if(!bar.contains(e.target))abrirMenu(false)});}
 </script>
 </body>
 </html>
