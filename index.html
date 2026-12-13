@@ -42,15 +42,15 @@ h2{font-size:clamp(1.6rem,3vw,2.5rem);margin:0 0 6px;line-height:1.1}
 .sub{color:var(--mut);margin:0 0 22px}
 #temas{display:flex;gap:10px;height:440px}
 #temas button{position:relative;flex:1 1 0;min-width:0;border-radius:22px;overflow:hidden;background:var(--k);text-align:left;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
-#temas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .4s,transform .8s}
+#temas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:blur(9px);transform:scale(1.12);transition:opacity .4s,filter .4s,transform .8s}
 #temas button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--k) 92%,#000) 8%,color-mix(in srgb,var(--k) 25%,transparent) 75%)}
 #temas span{position:absolute;z-index:1;left:50%;bottom:20px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font:600 1.15rem "Bricolage Grotesque",sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 #temas small{display:none}
 #temas button[aria-pressed=true]{flex-grow:5}
-#temas button[aria-pressed=true] img{opacity:.95;transform:scale(1.04)}
+#temas button[aria-pressed=true] img{opacity:.95;filter:none;transform:scale(1.04)}
 #temas button[aria-pressed=true] span{left:24px;right:20px;transform:none;writing-mode:horizontal-tb;white-space:normal;font-size:1.9rem;font-weight:800;line-height:1.1}
 #temas button[aria-pressed=true] small{display:block;font:500 1rem Figtree,sans-serif;margin-top:4px}
-#temas button:hover img{opacity:.95}
+#temas button:hover img{opacity:.85}
 .cab{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:end}
 .cab .btn{margin-bottom:20px;padding:9px 18px;font-weight:500}
 #l{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
@@ -696,7 +696,7 @@ function lista(){
 }
 for(const [k,[slug,nome,cor]] of Object.entries(TEMAS)){
  const l=V.filter(v=>v.k===k),capa=l.find(v=>!comData(v))||l[0],b=el('button');b.dataset.k=k;b.style.setProperty('--k',cor);b.setAttribute('aria-label',nome+', '+l.length+' mensagens');
- const img=el('img',{alt:'',loading:'lazy'});img.onerror=()=>img.remove();img.src=thumb(capa.id,'hqdefault');
+ const img=el('img',{alt:'',loading:'lazy'});grande(img,capa.id);
  const s=el('span',{textContent:nome});s.append(el('small',{textContent:l.length+' mensagens'}));
  b.append(img,s);
  b.onclick=()=>{const mesmo=tema===k;tema=k;limite=21;history.replaceState(null,'','#'+slug);lista();
