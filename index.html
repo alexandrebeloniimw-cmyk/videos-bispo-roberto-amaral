@@ -78,6 +78,13 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 .tela{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -30px #000}
 .tela iframe{width:100%;height:100%;border:0}
 .palco h2{font-size:clamp(1.2rem,2.6vw,2rem)}
+#refbox{padding:18px 20px;border-radius:16px;background:rgba(8,10,18,.78);border:1px solid rgba(255,255,255,.14)}
+#refbox h3{margin:0 0 4px;font-size:1.2rem}#refbox h4{margin:16px 0 6px;font-size:1rem}
+#refbox .dica{margin:6px 0;color:var(--mut);font-size:.9rem;line-height:1.5}
+#refbox .campos{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+#refbox label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+#refbox input{width:150px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#0d0f1a;color:var(--ink);font:inherit}
+#refbox .pronto{margin:0 0 10px;padding:12px 14px;border-radius:10px;border:1px dashed rgba(255,255,255,.3);line-height:1.6;overflow-wrap:anywhere;user-select:all}
 @media(max-width:860px){.hero{grid-template-columns:1fr;align-content:center;min-height:0;padding-top:90px;padding-bottom:30px}.hero .quadro{order:-1}}
 @media(max-width:1000px){#l{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
@@ -229,6 +236,13 @@ dialog{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:
 <div class="tela" id="tela"></div>
 <h2 id="pt"></h2>
 <div class="acoes"><button class="btn" id="ant">Anterior</button><button class="btn p" id="prox">Próxima mensagem</button><a id="yt" class="btn" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Abrir no YouTube</a></div>
+<section id="refbox" aria-labelledby="reft"><h3 id="reft">Como referenciar</h3>
+<p class="dica">O ano aparece na descrição do vídeo no YouTube. Digite-o aqui e confira a duração.</p>
+<div class="campos"><label>Ano de publicação <input id="rano" inputmode="numeric" maxlength="4" placeholder="ex.: 2025" autocomplete="off"></label><label>Duração em minutos <input id="rdur" inputmode="numeric" maxlength="3" autocomplete="off"></label></div>
+<h4>Referência (lista final do trabalho)</h4><p id="rref" class="pronto"></p><button type="button" class="btn p" data-copia="rref">Copiar referência</button>
+<h4>Citação no texto</h4><p id="rcit" class="pronto"></p><button type="button" class="btn" data-copia="rcit">Copiar citação</button>
+<p class="dica" role="status" id="rmsg"></p>
+<p class="dica">Entrada pelo título, conforme a NBR 6023. Confira as maiúsculas de nomes próprios e o modelo do seu curso.</p></section>
 </div></dialog>
 <script type="text/plain" id="d">
 wpnkGDGZd5o|11 de dezembro de 2026
@@ -779,9 +793,48 @@ const el=(t,p={})=>Object.assign(document.createElement(t),p);
 const thumb=(id,q)=>'https://i.ytimg.com/vi/'+id+'/'+q+'.jpg';
 function grande(img,id){img.onload=()=>{if(img.naturalWidth<=120)img.src=thumb(id,'hqdefault')};img.onerror=()=>{img.onerror=null;img.src=thumb(id,'hqdefault')};img.src=thumb(id,'maxresdefault')}
 let tema=Object.keys(TEMAS).find(k=>'#'+TEMAS[k][0]===location.hash)||'F',antigas=false,limite=21,destaque,fila=[],pos=0;
+const MESES=['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'];
+const PROPRIOS=['Deus','Jesus','Cristo','Espírito Santo','Bíblia','Israel','Brasil','Satanás','Moisés','Davi','Paulo','Pedro','Abraão','Jacó','José','Elias','Daniel','Ester','Jerusalém','Natal','Páscoa'];
+const CURTAS=['a','o','as','os','um','uma','de','do','da','em','no','na','se','é','e','que','por','com','sem','meu','seu','não','só','já','eu','há'];
+let atual,canal='@RobertoAmaralImw';
+function entrada(t){
+ const p=t.trim().replace(/[.\s]+$/,'').split(/\s+/);
+ const n=p.length>1&&(CURTAS.includes(p[0].toLocaleLowerCase('pt'))||/^\d+$/.test(p[0]))?2:1;
+ let resto=p.slice(n).join(' ');
+ if(t===t.toLocaleUpperCase('pt')){
+  resto=resto.toLocaleLowerCase('pt');
+  for(const x of PROPRIOS)resto=resto.replace(new RegExp('(?<![\\p{L}])'+x+'(?![\\p{L}])','giu'),x);
+ }
+ const ini=p.slice(0,n).join(' ').toLocaleUpperCase('pt');
+ const chave=n===2?p[0][0].toLocaleUpperCase('pt')+p[0].slice(1).toLocaleLowerCase('pt')+' '+p[1].toLocaleLowerCase('pt'):p[0][0].toLocaleUpperCase('pt')+p[0].slice(1).toLocaleLowerCase('pt');
+ return{titulo:(ini+' '+resto).trim(),chave:chave+(p.length>n?' [...]':'')};
+}
+function referencia(){
+ if(!atual)return;
+ const {titulo,chave}=entrada(atual.t),ano=/^\d{4}$/.test($('rano').value)?$('rano').value:'[20--]',d=$('rdur').value.replace(/\D/g,''),h=new Date();
+ $('rref').textContent=titulo+(/[?!]$/.test(titulo)?'':'.')+' [S. l.: s. n.], '+ano+'. 1 vídeo'+(d?' ('+d+' min)':'')+'. Publicado pelo canal '+canal+'. Disponível em: https://www.youtube.com/watch?v='+atual.id+'. Acesso em: '+h.getDate()+' '+MESES[h.getMonth()]+' '+h.getFullYear()+'.';
+ $('rcit').textContent='('+chave+', '+ano+')';
+}
+$('rano').oninput=$('rdur').oninput=referencia;
+addEventListener('message',e=>{
+ const f=$('tela').firstElementChild;
+ if(!f||e.source!==f.contentWindow||!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;
+ let m;try{m=JSON.parse(e.data)}catch{return}
+ const i=m&&m.info;if(!i)return;
+ if(i.videoData&&i.videoData.author)canal=i.videoData.author;
+ if(i.duration>0&&!$('rdur').value)$('rdur').value=Math.max(1,Math.round(i.duration/60));
+ referencia();
+});
+for(const b of document.querySelectorAll('[data-copia]'))b.onclick=async()=>{
+ const alvo=$(b.dataset.copia);let ok=true;
+ try{await navigator.clipboard.writeText(alvo.textContent)}catch{getSelection().selectAllChildren(alvo);ok=document.execCommand('copy')}
+ $('rmsg').textContent=ok?'Copiado. Agora é só colar no seu trabalho.':'Não foi possível copiar. Selecione o texto e copie.';
+};
 function tocar(v){
+ atual=v;$('rano').value='';$('rdur').value='';$('rmsg').textContent='';referencia();
  $('tela').replaceChildren();$('pt').textContent=v.t;$('yt').href='https://www.youtube.com/watch?v='+v.id;$('luz').src=thumb(v.id,'hqdefault');
- $('tela').append(el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0',allow:'autoplay; fullscreen; encrypted-media; picture-in-picture',allowFullscreen:true,title:v.t}));
+ $('tela').append(el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&enablejsapi=1',allow:'autoplay; fullscreen; encrypted-media; picture-in-picture',allowFullscreen:true,title:v.t}));
+ const q=$('tela').firstElementChild;q.onload=()=>q.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');
  $('ant').disabled=pos<=0;$('prox').disabled=pos>=fila.length-1;
 }
 function abrir(v,l){
