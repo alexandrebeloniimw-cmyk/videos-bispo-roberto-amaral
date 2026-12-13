@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeos do Bispo Roberto Amaral por temas</title>
+<meta name="claude:search" content="Acervo dos vídeos do canal do Bispo Roberto Amaral em dez temas, mostrados como lombadas numa estante. Permite escolher o tema, buscar pelo título, ver a série de 37 mensagens em ordem e assistir.">
+<meta name="description" content="Mensagens do Bispo Roberto Amaral organizadas por tema.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f6;--ink:#132436;--mut:#556575;--line:#cfd6dc;--wood:#132436;--tema:#8c3b4a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b27;--ink:#e9eef2;--mut:#a2b0bd;--line:#2b3c4d;--wood:#607489}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid #d79a1e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font:800 clamp(2.2rem,6vw,4.2rem)/1.02 Alegreya,Georgia,serif;margin:44px 0 10px;letter-spacing:-.01em}
+header p{margin:0;max-width:56ch;color:var(--mut);font-size:1.15rem}
+#estante{display:flex;align-items:flex-end;gap:4px;height:300px;margin-top:28px;border-bottom:10px solid var(--wood)}
+#estante button{flex:var(--n) 1 0;min-width:48px;height:var(--h);border:0;padding:14px 0;cursor:pointer;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;border-radius:3px 3px 0 0;box-shadow:inset 0 22px 0 rgba(255,255,255,.13),inset 0 -26px 0 rgba(0,0,0,.18);transition:transform .2s}
+#estante span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 1.12rem/1.05 Alegreya,serif;margin-top:12px}
+#estante b{font-weight:500;font-size:.95rem}
+#estante button:hover{transform:translateY(-6px)}
+#estante button[aria-pressed=true]{transform:translateY(-22px)}
+@media(max-width:700px){
+ #estante{flex-direction:column;align-items:stretch;height:auto;border:0;gap:3px}
+ #estante button{flex:none;height:auto;width:calc(52% + var(--n)*.34%);flex-direction:row;padding:9px 14px;border-radius:0 3px 3px 0;box-shadow:inset 14px 0 0 rgba(255,255,255,.13)}
+ #estante span{writing-mode:horizontal-tb;transform:none;margin:0 0 0 8px;text-align:left}
+ #estante button:hover{transform:none}
+ #estante button[aria-pressed=true]{transform:translateX(14px)}
+}
+.topo{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin:40px 0 22px;border-bottom:3px solid var(--tema);padding-bottom:14px}
+h2{font:800 2rem/1.1 Alegreya,serif;margin:0}
+#n{color:var(--mut)}
+.f{display:flex;flex-wrap:wrap;gap:10px}
+input,.f button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:9px 13px}
+input{width:min(320px,80vw)}
+.f button{cursor:pointer}
+.f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 22px}
+.cap{display:block;position:relative;aspect-ratio:16/9;background:var(--c);border-radius:4px;overflow:hidden}
+.cap img,.cap iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.cap i{position:absolute;left:50%;top:50%;margin:-13px 0 0 -8px;border:13px solid transparent;border-left:21px solid rgba(255,255,255,.9);border-right:0}
+.cap img+i{filter:drop-shadow(0 1px 4px #000)}
+#l h3{font:500 1.06rem/1.3 "Alegreya Sans",sans-serif;margin:9px 0 0;overflow-wrap:anywhere}
+#l h3 a{text-decoration:none}
+#l h3 a:hover{text-decoration:underline}
+#l small{color:var(--mut);font-size:.93rem}
+#vazio{font-size:1.15rem;color:var(--mut)}
+footer{margin:70px auto 40px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<h1>Mensagens do Bispo Roberto Amaral</h1>
+<p>Escolha um livro na estante. Quanto mais larga a lombada, mais vídeos há sobre o tema.</p>
+</header>
+<nav id="estante" aria-label="Temas"></nav>
+<main>
+<div class="topo">
+<div><h2 id="titulo"></h2><div id="n" aria-live="polite"></div></div>
+<div class="f"><input id="q" type="search" placeholder="Procurar em todos os vídeos" aria-label="Procurar pelo título"><button id="serie" aria-pressed="false">Série em 37 mensagens</button><button id="ord">Ver os mais antigos</button></div>
+</div>
+<ul id="l"></ul>
+<p id="vazio" hidden>Nenhum título com essas palavras. Tente uma palavra só, como "fé" ou "família".</p>
+</main>
+<footer>Todos os vídeos são do <a href="https://www.youtube.com/@RobertoAmaralImw/videos">canal do Bispo Roberto Amaral no YouTube</a>.</footer>
+</div>
+<script type="text/plain" id="d">
+wpnkGDGZd5o|11 de dezembro de 2026
+Ywum_ZTKL5k|A FORCA DO CARRASCO
+hEOmQ4Jk7nk|O EVANGELHO NÃO É FÓRMULA MÁGICA
+iKM-vzPqB8c|20 de novembro de 2026
+eEvuhb9sO1k|A OPERAÇÃO DO ERRO
+0_2q4Qwy8OE|5 de novembro de 2026
+yXPHQXSfATc|E AGORA, ESTÁ TUDO PERDIDO?
+7jN702NZ7ig|É HORA DE ASSUMIR O CONTROLE
+B11GjUdvXt8|FORA ESPÍRITO DE LEVIANDADE!
+FwEIKYosuC4|DORES DE PARTO, COMO DOI
+2V0ixbDqQxw|O DIA CHEGOU - O dia em que podemos ver surgir uma nova NAÇÃO
+wji0PEAQX9Q|PRA CIMA DELES COM A VERDADE
+HUen11BORWI|16 de setembro de 2026
+dMAIhFL9z3Y|ESPÍRITO DE PASSIVIDADE
+2pzKAXSBo1I|VAMOS RESGATAR O BRASIL
+3BCbbqP5YAM|COM A PALAVRA, OS MESTRES
+g8ezPvNL8c8|O DONO DO CAJADO - Ministério pastoral na perspectiva dos dons ministeriais
+8aoo_SJgBdg|ONDE ESTÃO NOSSOS EVANGELISTAS?
+aQkza5OFkvk|O MINISTÉRIO PROFÉTICO TEM VALIDADE EM NOSSOS DIAS?
+0ri3oCRIs0o|O MINISTÉRIO APOSTÓLICO É VÁLIDO PARA HOJE?
+DC_8eos27jc|PASTOR GENÉRICO
+EXDXZdIZzeM|Pastor: Por vocação ou ofício?
+25Vo-EgyOzQ|O BRASIL JÁ É HEXA
+0F81nVt3s3o|DOM, CREDENCIAL PARA COOPERAR COM DEUS EM SUA OBRA
+r3nKYvuRAEQ|COPA: TORCER SEM PERDER A FÉ
+_cmVH-e2mN0|18 de junho de 2026
+5TbQ_zDzHOE|SABEDORIA PARA AMAR E DISCIPLINAR
+J6hSHn5xrRU|A INTERVENÇÃO DIVINA NÃO COMPROMETE A SOBERANIA NACIONAL
+74Jbmm8cKg4|DIREITOS PARA HUMANOS E NÃO PARA DESUMANOS
+rQ0M2PhcYBs|ALIANÇAS, CUIDADO COM ELAS
+1pv-dYyvB_U|POR QUE TANTA COMPLACÊNCIA COM A CRIMINALIDADE NO BRASIL?
+mzEWS4Qb_SE|O DRAMA DOS "MESSIAS"
+nBuQbtcArHk|JUVENTUDE, UM TEMPO QUANDO A DIREÇÃO É FUNDAMENTAL
+_KJ2xyxWDPM|ESTREITO DE ORMUZ, PERIGO DE UM AVC GLOBAL
+-VtGea0W4o8|O AMOR SUPERA O ÓDIO
+ORNPfIKFPco|PASTOR OU FANTASMA?
+FUbrWSm1otI|O AMOR AO DINHEIRO: A IDOLATRIA SILENCIOSA DO NOSSO TEMPO
+dys6lvzfMLY|O SEXO HUMANO: CONSTRUÇÃO SOCIAL OU CRIAÇÃO DIVINA
+Ob0hGPXna6w|FESTAS DE ARROMBA
+7FW5LYCHRyk|PURIM, O DIREITO A LEGÍTIMA DEFESA
+wYWXln6IJ98|ISRAEL, O PESO DA BALANÇA DO JUÍZO DIVINO
+5Wu1hYu8NtA|23 de fevereiro de 2026
+8Gk6CDJrJew|QUANTO CUSTA PARA NÓS O CARNAVAL
+KyTWFpPSiTs|HAJA TAPETE PARA ESCONDER TANTA SUJEIRA
+n_gv9FOjjBo|Um recado para os "deuses"
+OjSNESjp1FY|UM NOVO RIO ESTÁ CORRENDO NO BRASIL
+wX96-4NScDk|FORJADOS PARA RESISITIR
+BjQa0o6EjWQ|BRASIL DESGOVERNADO ONDE VAI PARAR
+B7LQAcx_ePg|UM PRESENTE PARA SUA IGREJA
+yd-hLLmD894|A ECONOMIA DO TEMPO
+p404gBoFARw|5 RAZÕES PELAS QUAIS OS CRISTÃOS DEVEM COMEMORAR O NATAL
+uy2PL7ilWuU|A FÉ QUE MOVE MONTANHAS E PODE IMPACTAR O MUNDO POS-MODERNO
+ZAKScegBllI|IGREJA DISCIPULADORA E A FORMAÇÃO DE DISCÍPULOS CIDADÃOS
+_E4eHT4IhU4|NÃO AMEIS O MUNDO
+N59BtNMa9Wc|O SOL DA JUSTIÇA VAI NASCER
+CoiRGr7dTdk|MAIS ATITUDE E MENOS COPs
+v04oYlMsRXo|A IGREJA E O JUÍZO DIVINO
+2_vdGt48em0|HÁ ESPERANÇA PARA A CIDADE MARAVILHOSA
+K_uCeLMMHIA|BENDITA REFORMA
+JPv_c2ZhJVc|MORTE: 2X0
+oonsm6PSVN8|O PRÊMIO DOS PACIFICADORES
+hRNa58vesT0|BRASIL, PONHA EM ORDEM SUA CASA
+ierR4aJDVSI|ANISTIA DIVINA, UM EXEMPLO PARA NÓS
+CTwiJj_t8h4|A DEMONIZAÇÃO DOS EXTREMOS
+9jGINIJ54xY|A VOZ DA CONSCIÊNCIA MORAL NÃO VAI SE CALAR
+Evq7N_i_5Zg|O BRASIL VERDE E AMARELO NO BANCO DOS RÉUS
+e4-UKL8lIDo|JUDEUS E CRISTÃOS MARCADOS PELA DOR DA PERSEGUIÇÃO
+0kDIPflt4vg|INCLUSÃO NÃO INCLUI PECADO
+2grRrGEmWXs|TENHO FOME E SEDE
+r0F13uPYJAc|MÃOS À VASSOURA! A LIMPEZA DEVE COMEÇAR.
+k8RK81Zp0uw|O que a Lei Magnistik e o Discipulado têm em comum?
+RlnlcNjy2JE|A REVOLUÇÃO DO DISCIPULADO, UMA NOVA RELAÇÃO COM O PRÓXIMO
+2AXTwsGO5Dw|A REVOLUÇÃO DO DISCIPULADO NA FORMAÇÃO DE CRISTÃOS CIDADÃOS
+v28VolVIyOk|A REVOLUÇÃO DO DISCIPULADO - Uma nova maneira de se relacionar com Deus e com o mundo a nossa volta.
+goVMPXuSpF8|A REVOLUÇÃO DO DISCIPULADO - Mudando a estrutura do pensamento
+VnNAAeGR-94|A MAIOR REVOLUÇÃO QUE O MUNDO JÁ VIU
+NC7CfSFUpfA|ISRAEL X IRÃ, A VISÃO DO CONFLITO NA PERSPECTIVA BÍBLICA
+BPMcm8tR9K4|VOLUNTARIEDADE, O PREÇO DA MISSÃO
+QgH3TFePJno|A DÁDIVA DA HONRA
+xqVGtv-sQEs|A DÁDIVA DO ALTRUÍSMO
+UXzxwhQf2dQ|BEBÊS OU BONECAS
+AV4hL4lBfXM|CENSURA TIPO IMPORTAÇÃO
+XfhrlDbYHEA|SINAL DE FUMAÇA
+_m__fR7oPQQ|FÉ SEM LASTRO
+e6gxUYF81m8|EVANGELHO ENGRAÇADO
+w4bjBVbCtDk|O VERDADEIRO CRENTE NÃO TEME A MORTE
+vnaJFV9FT8w|O CRISTÃO AUTÊNTICO TEM MOTIVOS PARA CELEBRAR A PÁSCOA
+nbySx6R0Fb4|CRENTE COMPROMETIDO BUSCA PARTICIPAR DE UM PEQUENO GRUPO
+yi7dfXOFkpg|O CRENTE VERDADEIRO E AUTÊNTICO PROCURAR CUIDAR DO MEIO AMBIENTE
+HPScvL9nmXE|O CRENTE VERDADEIRO CRENTE BUSCA MANTER-SE CHEIO DO ESPÍRITO SANTO
+TW3U71GVYfQ|O CRISTÃO AUTÊNTICO CONSERVA O ARDOR EVANGELÍSTICO
+994P2AnGIXA|O CRISTÃO AUTÊNTICO NÃO SE OMITE DIANTE DA TIRANIA E A INJUSTIÇA
+iB-P4fdMX8g|O CRISTÃO VERDADEIRO CULTIVA O FRUTO DO ESPÍRITO SANTO
+YlYOBn4IONY|O CRISTÃO ZELA POR SUA PALAVRA
+epwnMiRZI-Q|ZELO E CUIDADO COM A REPUTAÇÃO, SINAL DE UMA FÉ AUTÊNTICA
+0IA6DoFiu8Q|O CRISTÃO AUTÊNTICO SABE ECONOMIZAR
+CIcfIDNJdyk|O AUTÊNTICO CRISTÃO NÃO ADOTA A CULTURA DO DESPERDÍCIO
+vn62CK6RRqs|O AUTÊNTICO CRISTÃO NÃO SE ALINHA AO SISTEMA DESTE MUNDO
+S_v6KlovY6g|VIDAS COMPROMETIDAS COM O REINO DE DEUS NÃO SE ENVOLVEM COM JOGOS DE AZAR
+Y4h4ETgagaM|AÇÃO SOCIAL, PROVA DE VIDA DA FÉ
+y1M4JUb-utQ|58 DA IMW, EU FAÇO PARTE DESTA HISTÓRIA
+n3reTLWg9Ak|PREPARE-SE O ESPETÁCULO 2025 ESTÁ COMEÇANDO
+7L_TTbmeipc|NATAL, A EVIDÊNCIA DE QUE DEUS VEIO A NÓS
+MI_KQ9dp3uo|O SABER OUVIR
+zo7IQdz6jww|O CUIDADO COM O CORPO
+x-rG7hqRjJ4|CUIDADO PARA COM A FAMÍLIA
+QL5XsN_0dRg|DONS E TALENTOS DEDICADOS A CAUSA DE CRISTO
+sIIeUNVbCx4|ESTAR INTEGRADO NO TRABALHO COM PEQUENOS GRUPOS
+bS66nG_SMss|A PRÁTICA DA COMUNHÃO COM OS IRMÃOS
+AMPRa2S-GM4|A PRÁTICA DEVOCIONAL DO JEJUM
+nStHeCgh6Kc|PRÁTICA DEVOCIONAL DA LEITURA BÍBLICA
+ot9P-2k8bWg|A PRÁTICA DIÁRIA DA ORAÇÃO
+DfMEGcsuYu0|RAZÕES PORQUE SOU COMPROMETIDO COM O SUSTENTO DA OBRA DE DEUS
+VMV6_ZbMwWc|BIFE A CAVALO E O NÍVEL DE COMPROMETIMENTO DO CRENTE
+h372ptHYaEE|DESOBEDIÊNCIA CIVIL, COMO FICA O CRENTE EM RELAÇÃO A ESTA QUESTÃO?
+jekNmH8xe8s|CENTRÃO, CUIDADO COM ELE
+GNqZfuAB66A|PARTIDOS POLÍTICOS, QUAL A FUNÇÃO DELES?
+j9SzqZYvTp4|ESTADO, SERVO OU SENHOR DA NAÇÃO?
+t66Txv4_efE|SOCIALISMO E COMUNISMO, AS PRINCIPAIS IDEOLOGIAS DA ESQUERDA E SUAS DIFERENÇAS
+Dav-tR-k140|IDEOLOGIAS, CUIDADO COM ELAS
+gM4An3t-0yk|DIREITA OU ESQUERDA, QUAL LADO É COMPATÍVEL COM A FÉ CRISTÃ?
+N1unZHqrrQU|CIDADANIA E O COMBATE AS DROGAS
+CHUnB9dNcpU|A CORRENTE PROGRESSISTA E SEU LADO NO ESPECTRO POLÍTICO
+e7njXih-tlo|INIMIGOS DA FAMÍLIA
+y3zZiF0kJMM|CHAMADA PARA A CONFERENCIA 2024
+woKD9-r8OQ0|ABORTO, MORTE COM SOFRIMENTO PARA INOCENTES
+uk4XBwcLKRE|POR QUE SOMOS CONTRA A DESCRIMINALIZAÇÃO DO ABORTO?
+U9PvvsnzcTI|COMPROMISSO DA CIDADANIA CRISTÃ, SER TESTEMUNHA DO EVANGELHO
+ljv10ucPq5A|SOLIDARIEDADE, dever de cidadão
+F5rTOJaL0bs|O CUPIM DA NAÇÃO
+M6Z4huN1f1g|O QUE SE ESPERA DE UM AGENTE PÚBLICO?
+xaG9gIPGS9s|PROTESTAR CONTRA INJUSTIÇA E O DESGOVERNO É DEVER DO CIDADÃO
+6GXMtcFu7Ck|VOTO, INSTRUMENTO PARA TRANSFORMAÇÃO
+PzVPKgfHeBQ|BRASIL, PÁTRIA AMADA - O cidadão deve amar e defender seu País.
+LH-kVX1uU24|O PROGRESSO DO BRASIL PASSA POR NOSSAS MÃOS
+twYGdRrENHs|CAMPANHA SOS PARA DESABRIGADOS NO SUL
+KeX-YMgzUJE|PAGADORES DE TRIBUTOS, OS VERDADEIROS PATRÕES DO BRASIL
+CbI1IY_nJ9Y|OBEDIÊNCIA TOTAL OU CONDICIONAL
+nbx_1wB9wkE|VIVA A CONSTITUIÇÃO! #lei #supremo #elonmusk
+X7qUyRkQwD4|NÃO DESISTA DE ORAR PELO BRASIL
+7koHZcCDZlE|ACORDA CIDADÃO!
+2lBf7myM5Is|A DEGRADAÇÃO DO MEIO POLÍTICO
+3YjhM1uSqMA|A VOCAÇÃO MISSIONÁRIA DO CIDADÃO
+1ng12-fYgYI|O CRISTÃO TEM DUPLA CIDADANIA
+FOkUYkYxIWY|O CRISTÃO CIDADÃO NÃO É IDIOTA
+fFWI7BFpLjk|PRIORIZE PESSOAS SEMPRE
+SQqX8-Y6y7M|ORIENTE-SE POR SUA VOCAÇÃO
+ZuHmd_adDF0|AGENDA, O SEGREDO PARA NÃO SE PERDER
+WxPjSU3FOUw|A HORA DA VERDADE
+5GubRc5Jyz8|MARATONA, VOCE ESTÁ NA CORRIDA
+jTLIIUdpiAI|NÃO DESPERDICE UM ÚNICO DIA DA SUA VIDA
+LeFxgJODjuY|COMECE BEM, POIS O ANO PROMETE...
+LphfjPYyGgA|APRENDA A ABRIR A EMBALAGEM DE SEU PRESENTE E A DESFRUTA-LO
+wjFZNnRyb8A|IGREJA METODISTA WESLEYANA, 57 ANOS PROCLAMANDO O EVANGELHO GENUÍNO
+CNbTpaupnJg|FÉ
+apCCOFIhZ_k|PAIXÃO
+jgjjQVI31iI|MÍSSIL OU FOGUETE com qual destes seu projeto se identifica?
+PlL9hjCZL-c|O PODER DA VISÃO
+J6m01o-GyIw|UM CAMINHO, é o que por vezes nos falta.
+eMOhzT1xJPI|IMPROVISO, FALTA DE PLANEJAMENTO NA LIDERANÇA
+WBWLqudidZk|PARTIDARISMO
+Qx-AWmsVd90|ABUSO DE PODER
+HIoXc7LbIcU|PATERNALISMO
+5Z_fsl0bCSs|IMPROFICIÊNCIA
+OY3JYrNafNc|DEVOÇÃO IDÓLATRA, A AMBIÇÃO DOS ÍDOLOS
+o7H_yottxkc|PUSILANIMIDADE, A COVARDIA TRAVESTIDA DE TIMIDEZ
+ADABOkzBRP4|REBELDIA É COISA DE FEITICEIRO
+H5DMKiGEIw8|CIÚME, CUIDADO COM ELE
+Fm0EfxFmiMM|A MENTIRA E O SEU PAI
+Y18T6v6jldY|FOFOQUEIRO, O MENSAGEIRO DO DIABO
+lNUb7MvfczE|O PECADO DA VAIDADE E O CULTO A PERSONALIDADE
+UAFz5J9zks4|O PECADO DA PREGUIÇA
+hVLch7SaQKU|O PECADO DA GULA
+dRle5gcJejs|O PECADO DA LUXÚRIA
+Zlh0qlaWqdc|IRA, SUA EXPLOSÃO PODE CAUSAR INCÊNDIO INCONTROLÁVEL
+38-WXaL8uQg|A INDOMÁVEL INVEJA
+od0ny7uFiBI|A INSACIÁVEL AVAREZA
+dmx2Wvh9a7g|ORGULHO, O ALGOZ DA QUEDA
+10MMzQe2wpc|OPRÓBRIO, ESTE NÃO PODE SER O SEU FIM
+BRHfm1Vh3wQ|MENOS LEI E MAIS CARÁTER
+mJOm9IJF2Ic|O BRASIL INVERTIDO
+i8pc5UxNwcU|TÁ TUDO DOMINADO?
+ffOHRQB48xg|DIGA NÃO A LEGALIZAÇÃO DAS DROGAS
+w5h-erPKl64|ANFITRIÃO DO MAL
+i2B3jdSWJcE|FAMÍLIA DESGOVERNADA, TRAGÉDIA ANUNCIADA
+ZnwppFcefww|A PRÁTICA DE ENTREGAR CABEÇAS COMO ATO DE VINGANÇA PREVALECE
+L3VRtzSFuMo|MÃE, ADOTE O BRASIL ORFÃO
+_F_qZoaLQJU|A FAMÍLIA RESISTE AO ATAQUE DO MAL
+_hdc7s7_XO4|A BÍBLIA NÃO É FAKE NEWS
+c-6o9BiGcVs|CHINA, LUZ VERMELHA NO PAINEL DO MUNDO
+f53pkXsD0GA|O ÓDIO DO BEM
+lOFi-5X54UA|O GRITO QUE VEM DE RAMÁ
+GL4iJqOGRNg|RESILIENTES E INCONFORMADOS
+uiOWiVSxQwU|POR UMA JUSTÇA DIGNA
+w_yi2lQ48lU|IDENTIDADE DE GÊNERO, NÃO SE DEIXE CONFUNDIR
+5mX0oKZIeyE|ASBURY, UM SINAL PARA O SÉCULO XXI
+8Vjousi133w|QUEREM TAMBÉM IMPLICAR COM DEUS?
+fVcIQ_Ms7ok|CONDICIONADOS PARA A GUERRA ESPIRITUAL
+mxhMavkIi_E|RELACIONAMENTOS SAUDÁVEIS
+Knl2NHxqc7k|CHAMADOS À ANDAR NA LUZ
+c7NrsWQoAD0|O EVANGELHO NÃO TRANSIGE SEUS VALORES
+Ybzapf1-mq0|27 de janeiro de 2023
+FTqf3tCG4qE|A FORMAÇÃO DE UMA VIDA DIGNA
+OTh3XcWwNx0|CAPACIDADE DE PRESERVAR A UNIDADE DO ESPÍRITO
+Acr-Pq6D9Gw|CAPACIDADE DE SUPORTAR
+dQF-FMcVT70|LONGANIMIDADE, Virtude de uma vida digna da nossa vocação
+9tsFVxl4-9o|MANSIDÃO, virtude de uma vida digna da nossa vocação. (Ef.4.1-3)
+g2__EeQpQMo|HUMILDADE virtude de uma vida digna da nossa vocação
+VGFusgygLYc|VIVAMOS DE MODO DIGNO A NOSSA VOCAÇÃO
+79u00esqjp8|O VIGOROSO BRASIL DOS "MANÉS"
+-lFnhNjCZ2w|POR ONDE ANDAM A JUSTIÇA E A VERDADE!
+BpWIBVD-jFs|O BRASIL QUE EMERGE DAS URNAS
+2H32_aVzZvA|COMO A IGREJA DEVE RECEBER OS RESULTADOS DAS ÚLTIMAS ELEIÇÕES
+rTaO9ZyKHdM|QUE ELEIÇÃO É ESTA?
+q5v99jcliVE|BRASIL, UMA NAÇÃO PARA O MUNDO
+_F6hbpzI00A|POLITICA E RELIGIÃO, TÊM MUITO A VER.
+M3PYeE7Rol8|LEGALIDADE PERIGOSA
+XzrABJNv9i4|O DISCIPULADO INCLUI CIDADANIA
+hAzGGOl_dsc|24 de setembro de 2022
+t3TKa0BZbFo|PERMANECENDO NA VIDEIRA PELO VÍNCULO DO DISCIPULADO
+Wo9dVqkrJew|E A VIDEIRA, COMO ESTÁ
+QO3VMar_v8Y|SUA CASA A SERVIÇO DO REINO DE DEUS
+WisOiIrA9fA|DISCIPULADO E O PEQUENO GRUPO
+r91xWbwJfn8|DISCIPULADO OU MENTORIA
+JgKLneaFi-I|ESTRATÉGIA PARA O DISCIPULADO
+LW9COxdenaA|CONSERTANDO O HOMEM, CONSERTA SE O MUNDO
+G-2V6p13x6M|DISCIPULADO, UM SERVIÇO A FAVOR DO PRÓXIMO
+XhEKQYdG9rI|O DISCIPULADO EXIGE O MELHOR
+oJciIQMME1E|DISCIPULAR É COMPARTILHAR VIDA
+e6dDqsSX-bI|DISCIPULADO X IDEOLOGIA
+kYl-0v6PrgY|O DISCIPULADO COMO ESTRATÉGIA DE COMBATE
+eCTwdjABNa0|RECOMPESAS DO DISCIPULADO
+tTp6rsgKCY4|COMO INICIAR UM DISCIPULADO
+2ImxtBU7Ud4|RELACIONAMENTOS ORIENTADOS PARA O DISCIPULADO
+3x62voC6Fo8|O DISCIPULADO NÃO ACEITA DESCULPAS
+HJuF4VfEVp8|DISCIPULADO REQUER RELACIONAMENTO
+YzMSJpFHQXc|O PODER DA INFLUÊNCIA NA PRÁTICA DO DISCIPULADO
+7c_67L1s7XA|PAIXÃO, O COMBUSTÍVEL PARA O DISCIPULADO
+aOF5o16AOck|O MINISTÉRIO DA MATERNIDADE
+1HcX5NL_NHw|A CULTURA ANTIDISCIPULADO
+AmZuiDittJo|A CULTURA DO DISCÍPULADO NA IGREJA
+37lKfr7xfSI|A AUTORIDADE DO CRISTO RESSURRETO
+gfTM-L_tN-I|A FAVOR DA VIDA
+oeAAgY9k3f0|A ESSÊNCIA DO DISCIPULADO
+6ccGKDHkQyI|ESPÍRITO DE CORAGEM E OUSADIA
+FmqDDbsa8a0|A FONTE DO ENSINO PARA O DISCIPULADO
+EliXnTovg5g|COMO A IGREJA DEVE LIDAR COM OS ESCÂNDALOS
+f35LW50U_DU|FALTA DO DISCIPULADO, UM ATESTADO DE FALÊNCIA
+vLVLaccYCSA|ESTUPRO COMO ARMA DE GUERRA
+8vutcTZCbCI|O CAMPO DA MISSÃO DO DISCIPULADO
+qVh8qcUPodM|APERTE O CINTO, A COISA ESTÁ FICANDO RUSSA
+MeS212FvkG4|DISCIPULADO NÃO É OPÇÃO
+zKRAj4QpU-c|CHAMADA PARA O VIDEO
+_5bd3IQ8kD4|A GUERRA DO PONTO DE VISTA BÍBLICO
+LadaTR--unU|O PREÇO DO DISCIPULADO
+wfqdLWCGKQ8|O DISCIPULADO COMEÇA EM CASA
+zXUzrGbBTg4|AS 4 MARCAS DO DISCIPULADO DE JESUS
+pQfxsHOeg-M|O PROPÓSITO DO DISCIPULADO CRISTÃO
+QtE38BcYvfc|O QUE É O DISCIPULADO CRISTÃO
+Fn54XDdnd9s|O EVANGELHO E O ARREPENDIMENTO
+NymXxqHuau0|MUDANÇAS
+tRuPZyYJicg|TRAGÉDIAS ANUNCIADAS
+5DzzmzGVit0|PARASITISMO
+aYDjMx_0joI|O QUE NOS ESPERA EM 2022?
+zJgYqIYMqRs|O NATAL E O EVANGELHO
+oiyt2RhVCoc|SALVE O DIA DA BÍBLIA!
+EBuRA3BmsYM|A VARA E O CAJADO
+v_Wf5084yNg|POSIÇÃO PRIVILEGIADA
+2a_jGwRWS9c|RELAÇÃO DE FIDELIDADE
+onojAJeoYJg|EPIFITISMO NO MINISTÉRIO
+TP7LnMucmxg|POSIÇÃO DE SERVIÇO
+gADA38Aq1FE|EM TEMPOS DE REFORMA
+SCYiFjp8GZI|BUSQUE EM DEUS DIREÇÃO
+TDmgE2k1E5s|ARREPENDIMENTO
+XabuVGj51zc|RIO OU LAGOA, O PODER DA INFLUÊNCIA DE UMA COMPROMETIDA COM DEUS.
+3yYhtnyOA30|TEMPOS ENIGMÁTICOS
+HeQ2z4rD_eE|O PASTOREIO
+0ERsb5xvgYk|O MAL QUE PRECEDE A QUEDA
+WgSEf0MgDIA|O PREÇO DA LIBERDADE
+NCUQU97JL7Y|EU SOU PROTESTANTE
+C1iXk_x9WOU|IGREJA PERSONALIZADA
+QwnYM0iAWkA|UMA FÉ DE VALOR
+A94s1_Jmj7s|RATOEIRAS NÃO PEGAM SOMENTE RATOS
+zHKQUqVl2Vc|URNAS VIOLÁVEIS E HOMENS SEM CARÁTER
+FTcVQV_Bpic|DEUS INVISÍVEL E REAL
+qtgG1q86jBY|O URRO DO LEÃO
+zn2uIrPYm1E|BRASIL, PARA ONDE IREMOS NÓS?
+FyciqCVOxgk|EU CONFESSO
+XZ4aXw5q6aQ|A VERDADE ATRÁS DO MONSTRO
+GaxJh4r5GVk|A FÁBRICA DE "LÁZAROS"
+PkTAz3AgxfE|DEIXE MINHA FAMÍLIA EM PAZ
+wRY0mTDV5OM|A MELHOR VACINA
+E3Cv0QCo0Cw|CPI, QUANDO O PODER SOBE A CABEÇA
+OfikqG6B2Gg|O ESPELHO DO QUARTO
+H7QDqDQArEQ|LIVE COM O BISPO ROBERTO E MÁRCIA AMARAL
+cCEZKsQ0Ba4|O PODER DE UM CORAÇÃO ABRASADO
+Q304EcIlpQ8|"RAQUEL" AINDA CHORA
+FfRY8wzyT1c|NO VALE DA SOMBRA DA MORTE
+AXmXynKrlLE|JOVEM É OUTRO PAPO
+AwSVYRuhTSc|COMO BAMBUS NO INVERNO
+yasHWDFVzrg|SOMENTE DEUS É SUPREMO E SOBERANO
+UTYZSelI-cU|A IGREJA SOB JULGAMENTO
+suUMWCDUhgI|A PÁSCOA DO CORDEIRO VIVO DE DEUS
+D3Eql9o5NXo|VOLTEMOS À BÍBLIA
+SSaEJ7WgSwE|A FÉ QUE A TUDO RESISTE
+KG2udCAwEr8|A JUSTIÇA TRIUNFARÁ
+g7lAm5IcUHI|CIDADE DE REFÚGIO
+eqBI5e_vBuQ|O CAMINHO DE DEUS
+KklurtbzCjE|INTERVALO
+9si1ssJx1V4|DIÁLOGO ENTRE GERAÇÕES
+73zwqAYXGe4|O DIREITO DO DIREITO
+PPwLctFfZxw|SER E FAZER DISCIPULOS
+aHi3JswaosA|crescendo por meio do discipulado
+xUmqd2_4Nyw|COLHENDO COM O ESPÍRITO SANTO
+SDGTo-9qy_g|MARCAS DE UM OBREIRO APROVADO
+JuhMH1tw_T0|APRENDENDO A DISCERNIR OS TEMPOS
+KCOqrMsxoao|NATAL, DIA BENDITO
+REh-9lrThSk|BÍBLIA, O MAIOR TESOURO DO MUNDO
+d2q-TSYQdZQ|MENSAGEM SEGUE - ME COM BISPO ROBERTO AMARAL
+eCyD-vqpjwE|O PODER DO DISCIPULADO
+ggNQgUsP6gc|E AGORA, SENHOR!
+Z9ju7UXqpas|SINDROME DE ESTOCOLMO NA RELAÇÃO ENTRE POVO E POLÍTICOS
+yYjHm18zzmw|O CRENTE TAMBÉM É CIDADÃO
+K2aqHctW_AQ|ORIENTAÇÃO PARA ELEIÇÕES 2020
+WXkvk9cvfOo|O VALOR DO QUE EU FAÇO
+XTao0uzTtM0|A REFORMA E A BÍBLIA
+fxTlRdOpWY8|APRENDEI DE MIM
+qtS1tyFXKtE|SEGUE ME, DISSE JESUS
+JQKIeAVF2PE|O JUGO DE CRISTO
+h-bK6ilYrEc|JÁ REFULGE A GLÓRIA DO REINO DE DEUS
+OwhFxKDPNPA|ACADEMIA DO REINO
+5Rrs7nSrL4U|O EXÉRCITO DE CRISTO
+0j80co6SEgk|A ESCOLA DO REINO - Bem-vindo à Escola do Reino de Deus onde aprendemos ser cidadao do céu.
+UmX0Wi1tw5c|UM REINO POR HERANÇA - Esta é a expectaitiva dos filhos de Deus e herdeiros com Cristo.
+4UXDjNRrPsU|MUDANÇA DE CENÁRIO PARA QUE A NOVA CRIAÇÃO ENTRE EM CENA
+ztWaoFNBCqw|A VOZ DA ENTROPIA TESTIFICA O QUE A BÍBLIA PREDIZ Assista o novo Video do Bispo Roberto
+39q8mkJF5Ek|BOLETIM INTEGRAÇÃO 44 - Informativo da Sexta Região da IMW
+7fXxijmCF_g|COMPOSIÇAO LETAL - A santidade de Deus X a pecaminosidade do homem.
+KtT8hX5T-3Y|Meu Pai! Comemorando e aprendendo. Confira.
+oDN6uV-p1vM|SABEDORIA
+tum90_zAXrE|DE GERAÇÃO EM GERAÇÃO
+tpKiCUCCsmE|A PREGAÇÃO
+qqKK3rIttAk|O PIOR DA CRISE
+vN3tDHlBpq8|INOVAÇÃO OU RENOVAÇÃO
+BTR5BmYl9mQ|APTITUDE
+n6ygWGpPoh4|O CONSOLO DE DEUS
+p-5WTxe99KI|APELIDOS PASSAM, O NOME FICA
+S836KUD9YZQ|FAKE NEWS, NÃO
+bfkpdlAGFYc|PRONTO PRA VOLTAR
+cnDypZQC4WQ|MÁSCARAS
+nL2crzkFnDw|MATADORES DE LEÕES
+IVSh-argwAA|MÃES MÁS
+R-n1bVjfrak|IGREJA NA INTERNET
+YKwGkJstRs0|IGREJAS ONLINE
+PcPvtGXXnkA|PALAVRA DO BISPO AOS OBREIROS
+kdbQB0Z4a5Q|ESCUTE, DEUS ESTÁ FALANDO
+hDwTh6rtsZ8|CRISE REVELADORA
+kr33vxBOChk|AVISO DIVINO
+s1-yEScOJKM|PALAVRA DO BISPO
+4wWIlXRuX5Q|EM TEMPOS DE CORONAVIRUS
+YkUMsRTZ33g|INTEGRAÇÃO
+qG9VcPIILa4|PLANTIO DE IGREJAS
+mDWOp3dPqSk|COMUNHÃO
+NmwsHP_kc9o|JUÍZO PARA OS QUE SE NEGAM A CONHECER A DEUS
+ApEkLu6dixQ|RELACIONAMENTOS FORTES, VÍNCULOS RESISTENTES
+z3_gZ6J4Qf4|CUIDADO PASTORAL
+c_rlCPMIGRs|SINAIS DE IGREJAS À DERIVA mp4
+E0ck2nUTluQ|ORDEM NA IGREJA
+lmWDSHTJAME|ESPIRITUALIDADE SAUDÁVEL
+6U40CpjmXao|PORTA DOS FUNDOS, BLASFÉMIA EM NOME DO MARKETING
+TcZJWijwqcc|UM ALTAR AO DEUS AMADO E CONHECIDO
+XKCT2bLhO3g|O TEMPO
+YMHUZlzvaNs|BOLETIM INTEGRAÇÃO 43 (Atualizado)
+4oDcabtlIok|INTERNET, OPORTUNIDADES E ARMADILHAS
+HI4iROwcIPo|QUE SE APRESENTEM OS VOLUNTÁRIOS
+Bbdj58cmA8M|HINOS POR QUE NÃO CANTA- LOS ?
+y4oqHorYyqY|O QUE ACONTECE DEPOIS DA MORTE
+K2TRKDyGqp8|A MEDIDA DO MINISTÉRIO
+obnh2tZmzK8|ESPERANÇA QUE RESISTE E PERSISTE
+cAqKbO_7uNU|CULTO, EXPRESSÃO DE ADORAÇÃO OU IDOLATRIA
+HwBFsBVpwvM|AS DEMANDAS DE UMA IGREJA
+zx7gljEjnkM|DIACONIA, UMA NOBRE MISSÃO
+9TlQTvrV5A0|A HONRA DE SER PRESBÍTERO
+nKupCJ6r5G8|SEXUALIDADE À LUZ DA BÍBLIA
+plFT61QoraY|VITIMIZAÇÃO, CARRASCO DA AUTO-ESTIMA E ALGOZ DA ESPERANÇA
+0Bw9Jy1gp3A|IGREJA PARA DESIGREJADOS
+LY4H3TXiMAQ|BOLETIM INTEGRAÇÃO 42
+rm-R0ch_Pmo|IGREJAS ÀS ESCURAS
+Lk7BHzou25A|IGREJAS QUE CRESCEM
+Oa2oSM0FWg0|TUDO PELA MISSÃO
+1h4JTf3ibUk|CONVÉM AO CRENTE TATUAR SEU CORPO?
+68Scs_HlVNI|A ESSÊNCIA DA PATERNIDADE
+kR_ZrIsyGE4|DÍZIMO, FONTE DE BENÇÃOS
+Pbt21NeS5hk|ONDE ESTÃO OS CEIFEIROS
+erDJacZBHow|A MISSÃO DE CRISTO
+MP2LJSnRTFU|A MISSÃO DE CRISTO
+0_nV3uy9wNM|A POBREZA ESTÁ EM ALTA
+yXYXJzBTFXI|IMUNIDADE OU HUMILDADE O QUE NOS PROTEGE MAIS
+C3EyyamJe7s|IGREJA MILITANTE, RESISTENTE E PROTESTANTE
+C-ywelZiRWg|CHAMADOS E CAPACITADOS PARA FRUTIFICAR
+VNDk942ZOsg|RAZÕES PARA LEMBRAR E SER LEMBRADO
+tl1gSNd3rBk|EGOCENTRISMO
+IiD-Nft6ap0|CRIAR FILHOS NÃO É BRINCADEIRA
+u96ldeeMBMg|A VOCAÇÃO PASTORAL
+FRDG9St2K8o|LAR, CUIDE DO SEU
+BFaYNUb9Dvo|DESISTA DE DESISTIR
+RR9FVIRXB6A|BOLETIM INTEGRAÇÃO Nº41
+DsVogeluDEQ|RESILIÊNCIA
+w5PFtCkvGcA|DINAMISMO
+1BiNU5MXhZo|JESUS CRISTO RESSURGIU
+ohb-jTp8S9Y|AVIVAMENTO
+8w9XQXaO-9o|REATIVO OU PROATIVO 2
+s6K7zPaxh0w|A VIRTUDE DE SABER OUVIR
+7kCpshKOIVU|EM LIVRAMENTO 83 A 9O HD
+V5zL_Nm6yxE|ONDE ESTÁ A PAIXÃO2
+3bqiMyeD1lc|O ATALAIA DE DEUS
+t4E86gcjoZs|A DEGENERAÇÃO DO PÚLPITO
+aN-FQUt0RO0|O CARNAVAL E A IGREJA
+sbOchpJZ90o|O EVANGELHO DA PAZ
+Jp4u8diDLnU|PROCLAMEMOS O EVANGELHO
+IdtdsrI4l0k|A LOUCURA DA PREGAÇÃO
+Ew376z2La8s|A LIÇÃO DE MARIANA
+EZO0AcqdALE|MUDANÇA DE HÁBITO
+MUjeKEsV1E0|MUDANÇA DE ATITUDE
+L82IXGlK3NI|MUDANÇA DE MENTE
+w-Q4Mep8hmo|MUDANÇAS
+4R-qKcdROCU|QUE VENHA O NOVO ANO
+VOsjL0OYUfI|NATAL, DEUS ESTÁ NA HISTÓRIA HUMANA
+qrFMJFb3qmg|SUGESTÕES PARA O NATAL
+-51rjSN22lk|O Espírito santo e a edificação da igreja
+YFbJ4HFnZtw|BOLETIM INTEGRAÇÃO 3
+M18L0qRgZnQ|O ESPIRITO SANTO E A PREGAÇÃO
+AymDixd2YN8|O ESPÍRITO SANTO E O MINISTÉRIO
+pij6VBlXvng|DEPOIMENTO DO BISPO ROBERTO
+frA70E1I7bY|O ESPÍRITO SANTO A FONTE DE PODER
+MyR4eclVgq4|O PODER DO ESPÍRITO SANTO
+wp1FudGPZYs|LIDERANÇA FIRME
+IRynfDUW9Hc|CHEGOU A HORA
+chiD6b-69vA|BRASIL, OUÇA A VOZ DE DEUS
+zorBAG00ZWo|O EVANGELHO PURO
+uKTbfRiK12A|REVESTIDOS DE AUTORIDADE
+Nund7G1rJi0|O BRASIL ESTÁ ÀS PORTAS
+M-Jyzc3sG2Y|POR DEUS
+NatVVmb5JKs|A FORÇA DE UMA IDEOLOGIA
+ZT9ujZ5xZ7Q|CUIDA DE TI MESMO
+RVE3jgJ9CLU|REVESTIDOS DE AUTORIDADE
+6aueiBwKUDY|MATURIDADE
+nqn8Xp5yEHg|LIDERANÇA INSEGURA
+UdVU3k2knXY|TOTALITARISMO
+mvybtpEY3Xg|Paternalismo
+IThTHcegZpE|Autonomia
+DMLTejpKZVc|CONEXÃO
+KqGqpR4qQbs|BOLETIM 39 FINALIZADO 1080
+r8IVTDIqN-4|BOLETIM 39 FINALIZADO 4 720
+iOnZ7HkEE8M|PROATIVIDADE
+Yx7IuS5Hpqc|PROATIVIDADE
+fYg_ewyYtGE|PRAGMATISMO
+w54bnVbcGic|LUTAR E VIVER
+QBVdLPGuACo|LIDERANÇA
+SSnm5jJtLyY|23 de junho de 2018
+a6CE3fFWebg|ENVELHECIMENTO
+jfSHHY6RSNk|EDUCAÇÃO É MAIS QUE INFORMAÇÃO
+EjmB2uDUUkg|AUTORIDADE
+ihW5MEUWqD4|PATRIOTISMO
+eRFNOmaL-Xs|CIÚME
+X_k5klzlbVs|INVEJA
+PYubBIcgtWg|O PODER DA INFLUÊNCIA
+LaWM8R3tv7Y|7 de maio de 2018
+RwS06Gm6MWk|LIMITES
+dDssZLEnp1k|VINCULOS
+kKCHCoxaOt0|SOBRAM LEIS E FALTA CARÁTER
+PAoTYuVumas|O BRASIL DOS SONHOS DOS BRASILEIROS
+cD91A0FtKJQ|BOLETIM 38 SD
+qJep8bD5d-o|BOLETIM 38
+hWAZ0KVEnzU|JESUS RESSUSCITOU
+RexflR22jys|SEXO
+cDzw2x1GaSk|A POBREZA
+NhvrH_hY8YI|O VALOR DO SER HUMANO
+ENdaQKNh1Vc|IDEOLOGIA DE GÊNERO
+ap6BSYpW9PU|QUANDO PERDER É GANHAR
+jh2dp-06mOI|A LIBERDADE
+nzvG1Kuiu_I|METANOIA
+YzwxtkPQtVg|A VERDADE
+W7c2o8RM4ys|FORÇA
+KmnkWyFUbjA|O MEDO
+Nfnp9n5cC2M|NIVER DO ESTEVES 2018
+kDGID-5-fNw|NÃO HAVERÁ MAIS DOR
+nWwVofgpYqU|BOLETIM INTEGRAÇÃO 37
+W6lweZH7D_Q|O EVANGELHO E O AMOR DE DEUS
+OxkAkHk6Ukg|SALVOS PELA GRAÇA DE DEUS
+M625BKZH7-0|EVANGELHO X SINCRETISMO
+Z4puLr3xybg|O PERIGO DO RELATIVISMO
+UxoBL6_5TOE|O EVANGELHO E O HEDONISMO
+JMmJPm9xYLU|O EVANGELHO E O CASAMENTO 37
+ewmWDZsm1to|O EVANGELHO E OS P SOCIAIS
+7pGgSG2BeWo|O EVANGELHO E AS QUESTÕES ECOLÓGICAS
+m-fnnUgK_-E|34 O QUE VEM DEPOIS DA MORTE
+JB54bqNXKPY|36 O EVANGELHO DA PROVISÃO
+eollN7LYcDE|35 O EVANGELHO E A POLÍTICA
+f8WW0JN2zus|33 O EVANGELHO E MISSÕES
+Jw9AfjWJPZs|32 O EVANGELHO E A IGREJA
+t30afpYVcec|31 MAIS QUE RELIGIÃO
+wlQfL6VygMY|30 O EVANGELHO E A FAMÍLIA
+OmmNDavqLi4|29 O EVANGELHO E A CIÊNCIA
+Xs6bdUeq1Ag|28 O EVANGELHO E A CIDADANIA
+sM5W0A5y3AI|27 O EVANGELHO DA PROSPERIDADE
+eHVgGrdjC0U|26 ARREPENDIMENTO
+YV11W1yZ4PQ|25 O VERDADEIRO EVANGELHO
+_zsabV91exw|24 O EVAGELHO QUE SALVA
+rzJZE7ru0E4|23 O EVANGELHO É O PODER DE DEUS
+LUpANG0PDYY|22 ESPERANÇA
+zEqN327LslM|21 A VOLTA DE CRISTO
+e9dfJSv-Io4|20 ANJOS
+3qUAPg7y2ZA|19 O ARREBATAMENTO DA IGREJA
+elwh6oG7Lg0|18 DEUS JULGARÁ TODOS OS HOMENS
+IwC_dy_fQVY|17 O ESTADO INTERMEDIÁRIO
+avmOqx0_Fjs|16 A RESSURREIÇÃO
+99vKqpRbLFw|15 CRIAÇÃO OU EVOLUÇÃO2
+dnhniXQIN9I|14 O PECADO
+cPMK6Sy6wZA|13 A CEIA DO SENHOR
+kWOLADciXPU|12 O BATISMO NAS ÁGUAS
+MHfS-IP90Ho|11 BATISMO NO ESPIRITO SANTO
+JIglwGDuj2Q|10 AIGREJA
+jI0d21ThSmA|09 DEUS ESPIRITO SANTO 2
+PajbzNqKQTs|08 A CRIAÇÃO DO HOMEM
+2b09B79iktM|07 AS ESCRITUAS
+tzdZzGbhXSM|06 JESUS CRISTO, DEUS ENCARNADO
+KvIiD1cijJ0|05 DEUS ESPIRITO SANTO
+vDJFlCVQ6gU|04 DEUS FILHO
+0XdF5d6IyOw|03 DEUS PAI
+pP2ZwC01o08|02 A TRINDADE
+HuZnefKsNH8|01 DEUS EXISTE BQ
+</script>
+<script>
+const T='CPTCTCVVPVCCCPCLLLLLLLDVDVVCCVCGFGVLPFDGGCDCGCVCLVDTSVTCTCTTVCCCVCGPVCSSSSSSGVVVFCGTTTDSVTVCTVVVVVPVLDDVVFVSVVVVVVCCCCCCCCCFBFFCCCCCCCCBCCCCCCCCCVVVVVVDVLVVVVVLCLLLPPPPPPPPPPPPPPVCCCCPFGCFTGPGVCFLGPFVTVVVVVVVVCCCCCCCCSSSSSSSSSSSSSSSSSSSSSFSSTFSVSLSGSGSBGSSSSSTVGPDDTVVVLVTVTVGLPVTLVPCTVCVPGFGCVBVGVFVTLDTVVVVVFCSSTLVDTSSVCCCVTVSTTVVVTTTBTFVFLGLVVVVVVVFLLLVVVLGLLVTFLLLVGVVBVLLTLVTLLLFVLBLLLVFVLLLCVLVVPFLFVBVVDLVVBVLLDTTLGVVVVDDDTBTTBTTLVCTLCTCVLVLCLVVBBVVVVLCVVLCPPVVVVCCBBDFCVFVVTTVV-TBTTTTTFTTTTCTTTFTCTTTTTTTTTTTTTTTTTTTTTTTTTTT';
+const TEMAS={F:['familia','Família','#8c3b4a',262],T:['teologia','Teologia','#1f3a5f',288],V:['vida-crista','Vida Cristã','#2f5d50',270],D:['datas','Datas Comemorativas','#8a5c0c',246],L:['lideranca','Liderança','#56467a',278],C:['politica','Política e Cidadania','#1d5c69',292],G:['geopolitica','Geopolítica e Israel','#7a4527',256],P:['batalha-espiritual','Pecados e Batalha Espiritual','#4a2430',300],S:['discipulado','Discipulado','#46622a',266],B:['boletins','Boletins e Lives','#4f5a66',236]};
+const EXTRA={'LaWM8R3tv7Y':'Influência nos relacionamentos','SSnm5jJtLyY':'Copa do Mundo, corrupção e urnas','hAzGGOl_dsc':'A videira e o discipulado','Ybzapf1-mq0':'Viver de modo digno da vocação (Efésios 4)'};
+const V=document.getElementById('d').textContent.trim().split('\n').map((s,i)=>{const [id,t]=s.split('|');return{id,t,k:T[i]}}).filter(v=>v.k!=='-');
+const num=v=>{const m=v.t.match(/^(\d\d) (?!de )/);return m&&+m[1]<=36?+m[1]:v.id==='JMmJPm9xYLU'?37:0};
+const EMBED=!/claude/.test(location.hostname)&&location.protocol.startsWith('http');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const $=x=>document.getElementById(x);
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+let tema=Object.keys(TEMAS).find(k=>'#'+TEMAS[k][0]===location.hash)||'F',serie=location.hash==='#serie',antigos=false;
+function card(v,q){
+ const [,nome,cor]=TEMAS[v.k],url='https://www.youtube.com/watch?v='+v.id;
+ const li=el('li'),cap=el('a',{className:'cap',href:url,target:'_blank',rel:'noopener'});
+ cap.style.setProperty('--c',cor);cap.setAttribute('aria-label','Assistir: '+v.t);
+ const img=el('img',{loading:'lazy',alt:'',src:'https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg'});img.onerror=()=>img.remove();
+ cap.append(img,el('i'));
+ const h=el('h3'),a=el('a',{href:url,target:'_blank',rel:'noopener',textContent:v.t});h.append(a);
+ if(EMBED)cap.onclick=a.onclick=e=>{e.preventDefault();document.querySelector('.cap iframe')?.remove();
+  const f=el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1',allow:'autoplay; fullscreen; encrypted-media; picture-in-picture',allowFullscreen:true,title:v.t});cap.append(f)};
+ li.append(cap,h);
+ const sub=[EXTRA[v.id],q?nome:''].filter(Boolean).join(', ');if(sub)li.append(el('small',{textContent:sub}));
+ return li;
+}
+function lista(){
+ const q=norm($('q').value.trim());
+ let r=V.filter(v=>q?norm(v.t+' '+(EXTRA[v.id]||'')).includes(q):serie?num(v):v.k===tema);
+ if(serie&&!q)r.sort((a,b)=>num(a)-num(b));else if(antigos)r.reverse();
+ document.body.style.setProperty('--tema',q||serie?'var(--ink)':TEMAS[tema][2]);
+ $('titulo').textContent=q?'Resultado da busca':serie?'Série em 37 mensagens':TEMAS[tema][1];
+ $('n').textContent=r.length+(r.length===1?' vídeo':' vídeos')+(serie&&!q?', na ordem':'');
+ $('l').replaceChildren(...r.map(v=>card(v,q||serie)));
+ $('vazio').hidden=!!r.length;
+ $('ord').hidden=serie&&!q;
+ $('serie').setAttribute('aria-pressed',serie&&!q);
+ for(const b of $('estante').children)b.setAttribute('aria-pressed',!q&&!serie&&b.dataset.k===tema);
+}
+for(const [k,[slug,nome,cor,alt]] of Object.entries(TEMAS)){
+ const n=V.filter(v=>v.k===k).length,b=el('button');b.dataset.k=k;
+ b.style.cssText=`--c:${cor};--n:${n};--h:${alt}px`;
+ b.setAttribute('aria-label',nome+', '+n+' vídeos');
+ b.append(el('span',{textContent:nome}),el('b',{textContent:n}));
+ b.onclick=()=>{tema=k;serie=false;$('q').value='';history.replaceState(null,'','#'+slug);lista()};
+ $('estante').append(b);
+}
+$('q').oninput=lista;
+$('serie').onclick=()=>{serie=!serie;$('q').value='';history.replaceState(null,'','#'+(serie?'serie':TEMAS[tema][0]));lista()};
+$('ord').onclick=()=>{antigos=!antigos;$('ord').textContent=antigos?'Ver os mais recentes':'Ver os mais antigos';lista()};
+lista();
+</script>
+</body>
+</html>
